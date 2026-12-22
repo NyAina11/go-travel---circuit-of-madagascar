@@ -105,22 +105,60 @@
   const scenes = [];
   const scene = (el, draw) => scenes.push({ el, draw, near: false });
 
-  /* Ouverture : on avance sur la route, vers le point de fuite de la photo */
-  scene($('.hero'), (el, r, vh) => {
-    const p = clamp(-r.top / (vh * 1.5)), img = $('img', el), sign = $('.milestone', el);
-    const W = img.offsetWidth, H = img.offsetHeight;
-    const ratio = img.naturalWidth ? img.naturalWidth / img.naturalHeight : 16 / 9;
-    const w = Math.max(W, H * ratio), h = w / ratio;
-    const fx = parseFloat(getComputedStyle(img).objectPosition) / 100;
-    const portrait = ratio < 1;
-    const x = (W - w) * fx + w * (portrait ? .5 : .565), y = H - h * .45;
-    img.style.transformOrigin = `${x}px ${y}px`;
-    img.style.transform = `scale(${1 + 1.9 * p * p + .5 * p})`;
-    $('h1', el).style.transform = `translateY(${-p * 46}vh) scale(${1 - p * .15})`;
-    sign.style.transform = wide.matches
-      ? `translate(${p * p * 90}vw, ${p * 42}vh) scale(${1 + p * 1.2})`
-      : `translateY(${p * 130}%)`;
-  });
+  /*
+   * Ouverture : un seul mouvement vers l'avant, de la route à la piste des
+   * baobabs, puis au canyon. Chaque photo grandit autour de son point de fuite
+   * et se fond dans la suivante avant de perdre en netteté.
+   */
+  const ROAD = { ratio: 16 / 9, x: .565, y: .55, detail: .5 };
+  const buildRoad = view => {
+    const pic = $('picture', view), img = $('img', view), box = document.createElement('div'), sharp = new Image();
+    sharp.fetchPriority = 'low';
+    sharp.src = 'images/1-8-detail.webp';
+    sharp.alt = '';
+    sharp.className = 'sharp';
+    box.className = 'dolly';
+    view.append(box);
+    box.append(pic);
+    sharp.decode().then(() => box.append(sharp)).catch(() => {});
+    return () => {
+      const W = view.offsetWidth, H = view.offsetHeight * (wide.matches ? .86 : .72);
+      const portrait = matchMedia('(max-aspect-ratio: 3/4) and (max-width: 600px)').matches;
+      const cut = portrait ? (9 / 16) / ROAD.ratio : 1;
+      const w = Math.max(portrait ? W / cut * 1.01 : W, H * ROAD.ratio), h = w / ROAD.ratio;
+      Object.assign(box.style, { width: `${w}px`, height: `${h}px`, left: `${portrait ? W / 2 - w * ROAD.x : (W - w) * (wide.matches ? .5 : ROAD.x)}px`, transformOrigin: `${ROAD.x * 100}% ${ROAD.y * 100}%` });
+      Object.assign(img.style, { width: `${cut * 100}%`, left: portrait ? `${(ROAD.x - cut / 2) * 100}%` : 0 });
+      return box;
+    };
+  };
+
+  if (anim()) {
+    const hero = $('.hero'), [road, ...ahead] = $$('.view', hero), place = buildRoad(road);
+    let box = place();
+    addEventListener('resize', () => { box = place(); });
+    const title = $('h1', hero), sign = $('.milestone', hero), veil = $('.veil', hero);
+    /* début du fondu, fin du fondu, échelle au départ et à la fin de chaque vue */
+    const cuts = [[.36, .54], [.66, .84]];
+    scene(hero, (el, r, vh) => {
+      const p = clamp(-r.top / (r.height - vh * 1.55));
+      box.style.transform = `scale(${1 + 1.05 * Math.pow(part(p, 0, .56), 1.35)})`;
+      ahead.forEach((v, i) => {
+        const [a, b] = cuts[i], o = ease(part(p, a, b)), img = $('img', v);
+        v.style.opacity = o;
+        v.style.visibility = o ? '' : 'hidden';
+        img.style.transformOrigin = `${(matchMedia('(max-aspect-ratio: 3/4)').matches ? .5 : v.dataset.vx) * 100}% ${v.dataset.vy * 100}%`;
+        img.style.transform = `scale(${1.02 + .38 * part(p, a, i ? 1.15 : cuts[1][1] + .02)})`;
+      });
+      road.style.visibility = p > cuts[0][1] ? 'hidden' : '';
+      veil.style.opacity = ease(part(-r.top, r.height - vh * 1.65, r.height - vh * 1.1));
+      title.style.transform = `translateY(${-p * 150}vh)`;
+      const s = part(p, 0, .4);
+      sign.style.transform = wide.matches
+        ? `translate(${s * s * 90}vw, ${s * 42}vh) scale(${1 + s * 1.2})`
+        : `translateY(${s * 130}%)`;
+      sign.style.visibility = title.style.visibility = p > .5 ? 'hidden' : '';
+    });
+  }
 
   /* Entrée d'un circuit : la borne s'agrandit jusqu'au plein écran */
   $$('.chapter').forEach(ch => {
@@ -136,20 +174,44 @@
     });
   });
 
-  /* Une étape : la photo se découvre comme un rideau et avance doucement */
-  $$('.stop').forEach(st => {
-    const imgs = $$('.scene img', st), bands = $$('.band', st);
-    scene(st, (el, r, vh, vw) => {
-      const q = -r.top / vh;
-      if (bands.length) {
-        const k = 1 - ease(part(q, -.85, -.05));
-        bands.forEach((b, i) => { b.style.transform = `translateX(${(i % 2 ? -1 : 1) * k * 60}%)`; });
-        imgs.forEach(m => { m.style.transform = `scale(${1.04 + (q + 1) * .04})`; });
-        return;
-      }
-      const y = q < 0 ? q * 26 : -q * 5;
-      imgs.forEach(m => { m.style.transform = `translateY(${y}%) scale(${1.02 + (q + 1) * .05})`; });
-      if (imgs[1]) el.style.setProperty('--mix', ease(part(q, .4, .75)));
+  /* Les étapes : les photos se fondent l'une dans l'autre en avançant doucement */
+  if (anim()) $$('.trip').forEach(trip => {
+    const stops = $$('.stop', trip), stills = document.createElement('div');
+    stills.className = 'stills';
+    const shots = stops.map(st => {
+      const fig = $('.scene', st);
+      return { st, fig, imgs: $$('img', fig), bands: $$('.band', fig), ready: false };
+    });
+    stills.append(...shots.map(s => s.fig));
+    $('.road', trip).before(stills);
+    trip.classList.add('staged');
+    let measured = '';
+
+    scene(trip, (el, r, vh) => {
+      const size = `${innerWidth}x${vh}`;
+      if (size !== measured) { measured = size; shots.forEach(s => { s.top = s.st.offsetTop; }); }
+      const qs = shots.map(s => -(r.top + s.top) / vh);
+      const fade = i => i < shots.length && (i ? ease(part(qs[i], -.9, -.32)) : 1);
+      shots.forEach((s, i) => {
+        const q = qs[i], o = fade(i), shown = o > 0 && !(i + 1 < shots.length && fade(i + 1) >= 1);
+        /* la photo suivante est chargée et décodée avant d'apparaître */
+        if (!s.ready && q > -2.4 && q < 2) {
+          s.ready = true;
+          s.imgs.forEach(m => { m.loading = 'eager'; m.decode().catch(() => {}); });
+        }
+        s.fig.style.display = shown || (s.ready && q > -1.6 && q < 0) ? '' : 'none';
+        if (!shown) { s.fig.style.opacity = 0; return; }
+        s.fig.style.opacity = o;
+        if (s.ready && q > 3) return;
+        const z = 1.005 + clamp(q + 1, 0, 3) * .055;
+        /* trois photos en bandes : elles glissent en sens contraire, sans découvrir leurs bords */
+        s.imgs.forEach((m, k) => {
+          m.style.transform = s.bands.length
+            ? `translateX(${(k % 2 ? -1 : 1) * (.5 - part(q, -.9, 1)) * 7}%) scale(${z + .08})`
+            : `scale(${z})`;
+        });
+        if (s.imgs[1] && !s.bands.length) s.fig.style.setProperty('--mix', ease(part(q, .16, .6)));
+      });
     });
   });
 
@@ -243,34 +305,45 @@
     return { ol, layout };
   });
 
+  /*
+   * Le défilement est amorti : les scènes rejoignent la position réelle en
+   * douceur, sans suivre les à-coups de la molette.
+   */
+  let eased = scrollY, before = 0, running = 0;
   const paint = () => {
-    const vh = innerHeight, vw = root.clientWidth;
-    /* lecture puis écriture, pour ne pas forcer de recalcul entre deux scènes */
+    const vh = innerHeight, vw = root.clientWidth, lag = scrollY - eased;
     const now = scenes.filter(s => s.near).map(s => [s, s.el.getBoundingClientRect()]);
-    now.forEach(([s, r]) => s.draw(s.el, r, vh, vw));
+    now.forEach(([s, r]) => s.draw(s.el, { top: r.top + lag, height: r.height }, vh, vw));
   };
+  const follow = time => {
+    const dt = Math.min(64, time - before), gap = scrollY - eased;
+    before = time;
+    eased = Math.abs(gap) < .4 || Math.abs(gap) > innerHeight * 2.5 ? scrollY : eased + gap * (1 - Math.exp(-dt / 95));
+    paint();
+    running = eased === scrollY ? 0 : requestAnimationFrame(follow);
+  };
+  const wake = () => { if (!running) { before = performance.now(); running = requestAnimationFrame(follow); } };
   if (anim()) {
     const near = new IntersectionObserver(entries => {
-      entries.forEach(e => scenes.forEach(s => { if (s.el === e.target) s.near = e.isIntersecting; }));
-      entries.forEach(e => e.target.classList.toggle('near', e.isIntersecting));
+      entries.forEach(e => {
+        scenes.forEach(s => { if (s.el === e.target) s.near = e.isIntersecting; });
+        e.target.classList.toggle('near', e.isIntersecting);
+      });
       paint();
-    }, { rootMargin: '30% 0px' });
+    }, { rootMargin: '120% 0px' });
     scenes.forEach(s => near.observe(s.el));
   }
   const resized = new ResizeObserver(entries => entries.forEach(e => roads.find(r => r.ol === e.target).layout()));
   roads.forEach(r => resized.observe(r.ol));
 
-  let ticking = 0, last = scrollY;
+  let last = scrollY;
   addEventListener('scroll', () => {
-    ticking ||= requestAnimationFrame(() => {
-      ticking = 0;
-      const y = scrollY;
-      if (Math.abs(y - last) > 6) {
-        root.classList.toggle('down', y > last && y > innerHeight * .4 && (wide.matches || !menu.open));
-        last = y;
-      }
-      if (anim()) paint();
-    });
+    const y = scrollY;
+    if (Math.abs(y - last) > 6) {
+      root.classList.toggle('down', y > last && y > innerHeight * .4 && (wide.matches || !menu.open));
+      last = y;
+    }
+    if (anim()) wake();
   }, { passive: true });
   addEventListener('resize', () => { if (anim()) paint(); });
   calm.addEventListener('change', () => location.reload());

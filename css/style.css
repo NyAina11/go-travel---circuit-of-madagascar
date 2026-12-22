@@ -121,9 +121,31 @@ picture { display: contents; }
 
 /* ---------- Ouverture : on prend la route ---------- */
 .hero { margin-top: calc(-1 * var(--top)); background: #00c3fd; }
-.anim .hero { height: 290vh; height: 290svh; }
+.anim .hero { height: 440vh; height: 440svh; }
 .hero .stage { padding: var(--top) var(--side) 0; }
-.hero .stage img {
+.view { position: absolute; inset: 0; }
+.dolly {
+  position: absolute;
+  bottom: 0;
+  -webkit-mask: linear-gradient(#0000, #000 22%);
+  mask: linear-gradient(#0000, #000 22%);
+}
+.hero .dolly img { inset: 0 auto auto 0; width: 100%; height: 100% !important; max-width: none; -webkit-mask: none; mask: none; object-position: 50% 50% !important; }
+/* même photo, centre en haute définition ; bords adoucis pour ne pas voir le raccord */
+.hero .dolly .sharp {
+  inset: auto;
+  left: 28.25%;
+  top: 27.5%;
+  width: 50%;
+  height: 50% !important;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 12% 88%, #0000), linear-gradient(#0000, #000 12% 88%, #0000);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, #0000, #000 12% 88%, #0000) intersect, linear-gradient(#0000, #000 12% 88%, #0000);
+}
+.ahead, .veil { display: none; }
+.anim .ahead { display: block; opacity: 0; }
+.anim .veil { display: block; position: absolute; inset: 0; background: var(--white); opacity: 0; pointer-events: none; }
+.hero .view:first-child > picture img {
   inset: auto 0 0;
   height: 86%;
   object-position: 50% 100%;
@@ -273,18 +295,31 @@ html:not(.down) .bar { top: var(--top); }
 .is-p .r-case, .is-p .r-todo { stroke-dasharray: 26 22; }
 .is-w .r-case, .is-w .r-todo { stroke-dasharray: .1 20; }
 
-/* La scène suivante recouvre la précédente, qui reste fixe dessous */
+/*
+ * Avec les animations, main.js réunit les photos dans .stills, une vue fixe où
+ * elles se fondent l'une dans l'autre. Sans elles, chaque photo reste dans son
+ * étape et recouvre la précédente.
+ */
+.trip.staged { display: grid; grid-template-columns: minmax(0, 1fr); }
+.staged > * { grid-area: 1 / 1; }
+.staged > .bar { align-self: start; margin: 0; }
+.stills { align-self: start; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--forest); }
+.stills .scene { position: absolute; inset: 0; height: auto; will-change: opacity; }
+.stills .scene img { will-change: transform; }
+.staged .stop { height: 100vh; height: 100svh; margin: 0; }
+.staged .stop.double { height: 180vh; height: 180svh; }
+.staged .stop:last-child { height: 160vh; height: 160svh; }
+
 .stop { position: relative; height: 200vh; height: 200svh; margin-bottom: -100vh; margin-bottom: -100svh; }
 .stop.double { height: 270vh; height: 270svh; }
 .stop:last-child { height: 160vh; height: 160svh; margin-bottom: 0; }
 .scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--forest); }
-.near .scene img { will-change: transform; }
 .scene img { transform-origin: var(--fx, 50%) 55%; }
 .scene figcaption { position: absolute; right: 12px; bottom: 10px; padding: 5px 10px 3px; background: var(--white); font-size: .9375rem; line-height: 1.2; }
-.double .scene picture:nth-of-type(2) img { opacity: var(--mix, 1); }
-.bands .scene { display: grid; grid-template-rows: repeat(3, 1fr); gap: 4px; background: var(--white); }
+.scene.double picture:nth-of-type(2) img { opacity: var(--mix, 1); }
+.scene.bands { display: grid; grid-template-rows: repeat(3, 1fr); gap: 4px; background: var(--white); }
 .band { position: relative; overflow: hidden; }
-.band span { position: absolute; left: var(--side); bottom: 14px; padding: 7px 14px 4px; background: var(--white); font-size: 1.125rem; font-weight: 800; line-height: 1.2; }
+.band span { position: absolute; right: var(--side); bottom: 14px; padding: 7px 14px 4px; background: var(--white); font-size: 1.125rem; font-weight: 800; line-height: 1.2; }
 
 .card {
   position: absolute;
@@ -416,7 +451,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .menu nav a:not(.btn, .plain)::after { inset: 15px auto auto 0; width: 15px; height: 20px; border-radius: 8px 8px 0 0; transform: none; }
   .menu nav .btn { margin-top: 12px; padding: .9em; text-align: center; }
 
-  .hero .stage img { height: 72%; object-position: 56% 100%; }
+  .hero .view:first-child > picture img { height: 72%; object-position: 56% 100%; }
   .hero h1 { font-size: clamp(2.875rem, 14.2vw, 6rem); }
   .milestone { right: 50%; translate: 50% 0; width: min(300px, 80vw); border-radius: 150px 150px 0 0 / 84px 84px 0 0; }
   @keyframes plant { from { translate: 50% 110%; } to { translate: 50% 0; } }
@@ -446,7 +481,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .card p { font-size: 1.0625rem; line-height: 1.5; }
   .borne, .stop.l .borne { top: 50vh; top: 50svh; left: 44px; width: 64px; margin-left: -32px; font-size: 1.1875rem; }
   .borne span { font-size: .9375rem; padding-top: 12px; }
-  .band span { left: auto; right: 12px; top: 12px; bottom: auto; font-size: 1rem; }
+  .band span { right: 12px; top: 12px; bottom: auto; font-size: 1rem; }
   .band:first-child span { top: 60px; }
   .band:last-child span { top: auto; bottom: 12px; }
 

@@ -17,7 +17,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "images"
 WIDTHS = (800, 1400, 2400)
-SKIP = {"4-3"}  # collage remplacé par retouches/4-3a, 4-3b et 4-3c
+SKIP = {"4-3", "1-8-detail"}  # collage remplacé par 4-3a, b et c ; détail de l'ouverture, copié tel quel
 # Position horizontale du sujet, de 0 (gauche) à 1 (droite)
 FOCUS = {
     "1-1": .74, "1-2": .33, "1-4": .62, "1-5": .55, "1-6": .42, "1-7": .4, "1-8": .565, "1-9": .2,
