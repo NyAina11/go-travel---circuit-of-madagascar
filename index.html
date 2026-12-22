@@ -1,1529 +1,724 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="color-scheme" content="dark">
-    <title>Go Travel · Circuits of Madagascar</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Josefin+Sans:wght@300;600&family=Oswald:wght@500&family=Cormorant+Garamond:wght@500;700&family=Rozha+One&display=swap"
-        rel="stylesheet">
-    <style>
-        @property --sl {
-            syntax: "<number>";
-            inherits: true;
-            initial-value: .8
-        }
-
-        @property --sr {
-            syntax: "<number>";
-            inherits: true;
-            initial-value: .8
-        }
-
-        :root {
-            --bg: #0b1a12;
-            --fg: #e6efe3;
-            --mut: #9db3a4;
-            --card: #12281c;
-            --ac: #ff6a45;
-            --tea: #6fcf97;
-            --ln: #2a4535;
-            box-sizing: border-box;
-            padding-top: env(safe-area-inset-top, 0px);
-            padding-bottom: env(safe-area-inset-bottom, 0px)
-        }
-
-        html {
-            scroll-padding-top: env(safe-area-inset-top, 0px)
-        }
-
-        *,
-        :before,
-        :after {
-            box-sizing: inherit
-        }
-
-        body {
-            margin: 0;
-            background: var(--bg);
-            color: var(--fg);
-            font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
-            overflow-x: hidden
-        }
-
-        h1,
-        h2,
-        h3,
-        h4 {
-            font: var(--fw, 400) 1em/1.05 var(--ff, "Young Serif", Georgia, serif);
-            margin: 0
-        }
-
-        /* un style par circuit */
-        .c0 {
-            --l: #ffd08a
-        }
-
-        .c1 {
-            --ff: "Josefin Sans", system-ui, sans-serif;
-            --fw: 600;
-            --ac: #0aa89e;
-            --tea: #0aa89e;
-            --l: #9ff3ea;
-            --dn: #7ff0e2;
-            --ta: center;
-            --hm: 0 auto;
-            --hg: radial-gradient(90% 42% at 10% 104%, #0b4a47 58%, #0000 59%), radial-gradient(80% 36% at 94% 106%, #12786f 58%, #0000 59%), linear-gradient(#d6f5ef, #7fd1c3 62%, #2b9c8e)
-        }
-
-        .c2 {
-            --ff: Oswald, Impact, sans-serif;
-            --fw: 500;
-            --ac: #e8761e;
-            --tea: #e8761e;
-            --l: #ffb27a;
-            --dn: #ffc9a0;
-            --ta: right;
-            --hm: 0 0 0 auto;
-            --mk: 6px;
-            --gd: 10 8;
-            --sw: 6;
-            --hg: radial-gradient(90% 42% at 10% 104%, #5a2410 58%, #0000 59%), radial-gradient(80% 36% at 94% 106%, #8a3a14 58%, #0000 59%), linear-gradient(#ffd9a8, #f0a064 62%, #c46a2e)
-        }
-
-        .c3 {
-            --ff: "Cormorant Garamond", Georgia, serif;
-            --fw: 700;
-            --ac: #e0457b;
-            --tea: #e0457b;
-            --l: #ffd1e0;
-            --dn: #ffb3cf;
-            --mk: 16px;
-            --gd: 2 10;
-            --hg: radial-gradient(90% 42% at 10% 104%, #2a2a63 58%, #0000 59%), radial-gradient(80% 36% at 94% 106%, #4a3f8f 58%, #0000 59%), linear-gradient(#ffd6e4, #f59ab8 55%, #6a5aa8)
-        }
-
-        .c4 {
-            --ac: #f0a20a;
-            --tea: #f0a20a;
-            --l: #fff0b0;
-            --dn: #ffd980;
-            --ta: center;
-            --hm: 0 auto;
-            --mk: 50% 50% 50% 4px;
-            --hg: radial-gradient(90% 42% at 10% 104%, #3a1a0e 58%, #0000 59%), radial-gradient(80% 36% at 94% 106%, #5a2a12 58%, #0000 59%), linear-gradient(#ffe9a8, #f6a93a 55%, #8a3a1a)
-        }
-
-        /* hero */
-        .hero {
-            position: relative;
-            min-height: 92vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            color: #fff;
-            overflow: hidden
-        }
-
-        .bg {
-            position: absolute;
-            inset: -6%;
-            background: var(--hg, radial-gradient(90% 42% at 10% 104%, #17402c 58%, #0000 59%), radial-gradient(80% 36% at 94% 106%, #2e7d4f 58%, #0000 59%), radial-gradient(70% 30% at 50% 100%, #4f9a5f 58%, #0000 59%), linear-gradient(#f6e7b4, #bfd8b0 62%, #7fb07a));
-            translate: 0 var(--py, 0px);
-            animation: kb 24s ease-in-out infinite alternate
-        }
-
-        @keyframes kb {
-            to {
-                scale: 1.1
-            }
-        }
-
-        .hero:after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .12) 25%, rgba(0, 0, 0, .45) 50%, rgba(0, 0, 0, .75) 80%, color-mix(in srgb, var(--bg) calc(var(--fd, 1)*100%), rgba(0, 0, 0, .8)) 100%);
-            pointer-events: none
-        }
-
-        .logo {
-            position: absolute;
-            z-index: 2;
-            top: calc(env(safe-area-inset-top, 0px) + 22px);
-            left: clamp(20px, 5vw, 64px);
-            font: 400 1.5rem "Young Serif", Georgia, serif;
-            text-shadow: 0 1px 8px #0006
-        }
-
-        .hc {
-            position: relative;
-            z-index: 2;
-            padding: 0 clamp(20px, 5vw, 64px) 84px;
-            max-width: 980px;
-            text-align: var(--ta, left);
-            margin: var(--hm, 0)
-        }
-
-        .hero:not(.in) .hc>* {
-            opacity: 0
-        }
-
-        .hero.in .hc>* {
-            animation: up 1s cubic-bezier(.2, .7, .2, 1) backwards
-        }
-
-        .hero.in .hc>:nth-child(2) {
-            animation-delay: .3s
-        }
-
-        @keyframes up {
-            from {
-                opacity: 0;
-                transform: translateY(34px)
-            }
-        }
-
-        .hc h2 {
-            font-size: clamp(2.6rem, 9vw, 5.8rem);
-            margin: 0;
-            text-shadow: 0 2px 28px #0009, 0 1px 4px #0006
-        }
-
-        .hc p {
-            margin: 20px 0 0
-        }
-
-        .hc b {
-            display: inline-block;
-            margin: 0 10px 8px 0;
-            padding: 6px 16px;
-            border-radius: 99px;
-            background: #ffffff26;
-            -webkit-backdrop-filter: blur(6px);
-            backdrop-filter: blur(6px);
-            font-weight: 600
-        }
-
-        .cue {
-            position: absolute;
-            z-index: 2;
-            bottom: 24px;
-            left: 50%;
-            translate: -50% 0;
-            font-size: .85rem;
-            font-weight: 600;
-            letter-spacing: .04em;
-            color: var(--fg);
-            background: color-mix(in srgb, var(--card) 75%, transparent);
-            padding: 6px 18px;
-            border-radius: 99px;
-            border: 1px solid var(--ln);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, .1);
-            animation: bob 2s ease-in-out infinite
-        }
-
-        @keyframes bob {
-            50% {
-                transform: translateY(7px)
-            }
-        }
-
-        /* intro + highlights */
-        .w {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 60px clamp(16px, 4vw, 40px) 0
-        }
-
-        .lead {
-            font-size: 1.3rem;
-            max-width: 60ch;
-            margin: 0 0 36px
-        }
-
-        h2 {
-            font-size: clamp(1.9rem, 4.5vw, 2.8rem);
-            margin: 0 0 20px
-        }
-
-        /* Highlights - Original, authentic & simple */
-        .hl-head {
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 20px;
-            margin: 0 0 32px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--ln);
-        }
-
-        .hl-head h3 {
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-            margin: 0;
-            color: var(--fg);
-            letter-spacing: -0.01em;
-        }
-
-        .hl-count {
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--tea);
-        }
-
-        .hl {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: clamp(24px, 3.5vw, 36px);
-            padding: 0;
-            margin: 0;
-            list-style: none;
-        }
-
-        .hl-item {
-            list-style: none;
-            position: relative;
-            padding-top: 18px;
-            border-top: 2px solid color-mix(in srgb, var(--tea) 35%, var(--ln));
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            transition: border-color 0.25s ease, transform 0.25s ease;
-        }
-
-        .hl-item:hover {
-            border-top-color: var(--tea);
-            transform: translateY(-3px);
-        }
-
-        .hl-num {
-            font: var(--fw, 400) clamp(2.1rem, 3.2vw, 2.7rem)/1 var(--ff, "Young Serif", Georgia, serif);
-            color: var(--tea);
-            letter-spacing: -0.02em;
-            opacity: 0.9;
-        }
-
-        .hl-txt {
-            margin: 0;
-            font-size: 1.05rem;
-            line-height: 1.55;
-            color: var(--fg);
-            font-weight: 500;
-        }
-
-        /* Distinctive, authentic typography variations by circuit */
-        .c0 .hl-num {
-            font-family: "Young Serif", Georgia, serif;
-        }
-
-        .c1 .hl-head {
-            justify-content: space-between;
-        }
-
-        .c1 .hl-item {
-            border-top-style: dashed;
-            border-top-width: 1.5px;
-        }
-
-        .c1 .hl-num {
-            font-family: "Josefin Sans", system-ui, sans-serif;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-        }
-
-        .c2 .hl-item {
-            border-top-width: 3px;
-        }
-
-        .c2 .hl-num {
-            font-family: Oswald, Impact, sans-serif;
-            font-size: clamp(2.4rem, 3.8vw, 3.1rem);
-            font-weight: 500;
-        }
-
-        .c3 .hl-head h3 {
-            font-family: "Cormorant Garamond", Georgia, serif;
-            font-style: italic;
-            font-weight: 600;
-        }
-
-        .c3 .hl-num {
-            font-family: "Cormorant Garamond", Georgia, serif;
-            font-style: italic;
-            font-weight: 700;
-            font-size: clamp(2.5rem, 4vw, 3.2rem);
-        }
-
-        .c4 .hl-item {
-            border-top: 2.5px solid var(--tea);
-        }
-
-        /* fond fixe qui change de jour en jour */
-        .sec {
-            position: relative;
-            color: #fff;
-            background: #0b1a12;
-            clip-path: inset(0)
-        }
-
-        .day-head {
-            position: relative;
-            z-index: 2;
-            padding: 90px 0 28px;
-            background: linear-gradient(to bottom, var(--bg) 0%, #0b1a12 60%, #0b1a1200 100%)
-        }
-
-        .day-head .w {
-            padding-top: 0;
-            padding-bottom: 0
-        }
-
-        .day-head h3 {
-            color: #fff;
-            font-size: clamp(2rem, 4.5vw, 2.8rem);
-            text-shadow: 0 2px 12px rgba(0, 0, 0, .7);
-            margin: 0
-        }
-
-        .bgs {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            height: 100svh;
-            margin-bottom: -100vh;
-            margin-bottom: -100svh;
-            overflow: hidden;
-            transition: --sl .9s, --sr .9s
-        }
-
-        .bgs:after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 3;
-            background: linear-gradient(90deg, rgba(0, 0, 0, var(--sl)) 0%, rgba(0, 0, 0, calc(var(--sl)*.85)) 45%, #0000 78%), linear-gradient(270deg, rgba(0, 0, 0, var(--sr)) 0%, rgba(0, 0, 0, calc(var(--sr)*.85)) 45%, #0000 78%), linear-gradient(#0008, #0000 26%, #0000 60%, #000a)
-        }
-
-        .bl {
-            position: absolute;
-            inset: 0;
-            background: var(--g) center/cover;
-            opacity: 0;
-            transform: scale(1.1);
-            transition: opacity 1.1s ease, transform 10s ease-out
-        }
-
-        .bl.old {
-            opacity: 1;
-            z-index: 1;
-            transition: none
-        }
-
-        .bl.act {
-            opacity: 1;
-            z-index: 2;
-            transform: none
-        }
-
-        .tl {
-            position: relative;
-            z-index: 1;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 60px clamp(16px, 4vw, 40px) 0
-        }
-
-        .sv {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            overflow: visible
-        }
-
-        .s2 {
-            z-index: 2
-        }
-
-        .gh {
-            fill: none;
-            stroke: #ffffff59;
-            stroke-width: 4;
-            stroke-dasharray: var(--gd, 1 12);
-            stroke-linecap: round
-        }
-
-        .pa {
-            fill: none;
-            stroke: var(--l);
-            stroke-width: var(--sw, 5);
-            stroke-linecap: round
-        }
-
-        .vf {
-            fill: var(--ac);
-            stroke: #fff;
-            stroke-width: 1.4;
-            stroke-linejoin: round
-        }
-
-        .vg {
-            fill: #fff;
-            opacity: .16
-        }
-
-        .day {
-            position: relative;
-            min-height: 560px;
-            min-height: max(72svh, 520px)
-        }
-
-        .mk {
-            position: absolute;
-            z-index: 1;
-            top: 34px;
-            left: var(--mx);
-            width: 46px;
-            height: 46px;
-            margin: -23px 0 0 -23px;
-            display: grid;
-            place-items: center;
-            border-radius: var(--mk, 50%);
-            background: #0b1a12d9;
-            border: 3px solid #ffffff80;
-            font: 700 .8rem system-ui;
-            color: #fff;
-            opacity: .5;
-            transform: scale(.4);
-            transition: transform .6s cubic-bezier(.3, 1.7, .5, 1), opacity .4s, background .3s
-        }
-
-        .on .mk {
-            transform: none;
-            opacity: 1;
-            background: var(--ac);
-            border-color: #fff
-        }
-
-        .on .mk:after {
-            content: "";
-            position: absolute;
-            inset: -5px;
-            border-radius: inherit;
-            border: 2px solid var(--ac);
-            animation: pl 1.5s ease-out
-        }
-
-        @keyframes pl {
-            to {
-                transform: scale(2);
-                opacity: 0
-            }
-        }
-
-        /* texte : reste epingle en haut jusqu'a ce que le jour suivant apparaisse */
-        .cd {
-            position: sticky;
-            top: 96px;
-            z-index: 3;
-            width: min(46%, 500px);
-            margin-top: 18px;
-            text-shadow: 0 2px 16px #000b, 0 1px 3px #000a
-        }
-
-        .cd>* {
-            opacity: 0;
-            transform: translate(var(--tx, 0), 12px);
-            transition: opacity .6s, transform .8s cubic-bezier(.2, .7, .2, 1)
-        }
-
-        .on .cd>* {
-            opacity: 1;
-            transform: none
-        }
-
-        .on .cd>:nth-child(1) {
-            transition-delay: .25s
-        }
-
-        .on .cd>:nth-child(2) {
-            transition-delay: .33s
-        }
-
-        .on .cd>:nth-child(3) {
-            transition-delay: .42s
-        }
-
-        .on .cd>:nth-child(4) {
-            transition-delay: .5s
-        }
-
-        .on.past .cd>* {
-            opacity: 0;
-            transform: translateY(-14px);
-            transition: opacity .3s, transform .4s
-        }
-
-
-        .l .cd {
-            margin-left: auto;
-            --tx: 28px
-        }
-
-        .r .cd {
-            --tx: -28px
-        }
-
-        .dn {
-            color: var(--dn, #ff9a72);
-            font-weight: 700;
-            font-size: .9rem
-        }
-
-        .cd h4 {
-            font-size: 2.3rem;
-            margin: 4px 0 12px
-        }
-
-        .c2 .cd h4 {
-            text-transform: uppercase;
-            letter-spacing: .02em
-        }
-
-        .c3 .cd h4 {
-            font-style: italic
-        }
-
-        .cd p {
-            margin: 0;
-            font-size: 1.15rem;
-            line-height: 1.55;
-            color: #fff
-        }
-
-        .cd small {
-            display: block;
-            margin-top: 12px;
-            color: #ffffffcc
-        }
-
-        /* indicateurs de timeline : un style par circuit, sans ligne tracee */
-        .hud {
-            position: fixed;
-            z-index: 8;
-            opacity: 0;
-            pointer-events: none;
-            color: #fff;
-            transition: opacity .5s, transform .5s
-        }
-
-        .hud.v {
-            opacity: 1
-        }
-
-        .h1 {
-            left: 50%;
-            bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
-            transform: translate(-50%, 20px);
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            padding: 14px 24px;
-            border-radius: 99px;
-            background: #0b1a12d9;
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
-            border: 1px solid #ffffff30
-        }
-
-        .h1.v {
-            transform: translate(-50%, 0)
-        }
-
-        .h1 span {
-            margin-right: 6px;
-            min-width: 5.4em;
-            font-weight: 700;
-            font-size: .9rem;
-            white-space: nowrap
-        }
-
-        .h1 u {
-            position: relative;
-            width: 10px;
-            height: 10px;
-            border-radius: 99px;
-            background: #ffffff40;
-            transition: width .4s, background .4s
-        }
-
-        .h1 u:not(:last-child):after {
-            content: "";
-            position: absolute;
-            left: 100%;
-            top: 50%;
-            width: 18px;
-            height: 2px;
-            margin-top: -1px;
-            background: #ffffff30;
-            transition: background .4s
-        }
-
-        .h1 u.on {
-            background: var(--ac)
-        }
-
-        .h1 u.on:not(.cur):after {
-            background: var(--ac)
-        }
-
-        .h1 u.cur {
-            width: 28px;
-            background: #fff
-        }
-
-        .h2 {
-            right: 18px;
-            top: 50%;
-            transform: translate(24px, -50%);
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 10px;
-            padding: 16px 14px 16px 52px;
-            border-radius: 14px;
-            background: #0b1a12d9;
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
-            border: 1px solid #ffffff30
-        }
-
-        .h2.v {
-            transform: translate(0, -50%)
-        }
-
-        .h2 u {
-            display: block;
-            position: relative;
-            width: 16px;
-            height: 3px;
-            border-radius: 2px;
-            background: #ffffff40;
-            transition: width .4s, background .4s
-        }
-
-        .h2 u.on {
-            background: var(--ac)
-        }
-
-        .h2 u.cur {
-            width: 46px;
-            height: 4px;
-            background: #fff
-        }
-
-        .h2 u.cur:before {
-            content: attr(data-d);
-            position: absolute;
-            right: calc(100% + 10px);
-            top: 50%;
-            transform: translateY(-50%);
-            font: 600 .8rem var(--ff)
-        }
-
-        .h3 {
-            left: 18px;
-            bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
-            width: 96px;
-            height: 96px;
-            display: grid;
-            place-items: center;
-            border-radius: 50%;
-            background: #0b1a12d9;
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
-            transform: scale(.6)
-        }
-
-        .h3.v {
-            transform: none
-        }
-
-        .h3 svg {
-            position: absolute;
-            inset: 6px;
-            width: calc(100% - 12px);
-            height: calc(100% - 12px);
-            transform: rotate(-90deg)
-        }
-
-        .h3 circle {
-            fill: none;
-            stroke-width: 5
-        }
-
-        .h3 .g {
-            stroke: #ffffff30
-        }
-
-        .h3 .f {
-            stroke: var(--ac);
-            stroke-linecap: round;
-            stroke-dasharray: 226;
-            stroke-dashoffset: 226;
-            transition: stroke-dashoffset .6s
-        }
-
-        .h3 b {
-            font: 700 1.5rem/1 var(--ff);
-            margin-top: -6px
-        }
-
-        .h3 small {
-            position: absolute;
-            bottom: 20px;
-            font-size: .7rem;
-            opacity: .85
-        }
-
-        .h4 {
-            left: 14px;
-            top: calc(env(safe-area-inset-top, 0px) + 12px);
-            max-width: min(62vw, 540px);
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            padding: 10px 18px 14px;
-            border-radius: 12px;
-            background: #0b1a12d9;
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
-            border: 1px solid #ffffff30;
-            overflow: hidden;
-            transform: translateY(-14px)
-        }
-
-        .h4.v {
-            transform: none
-        }
-
-        .h4 span {
-            font-size: .8rem;
-            opacity: .85
-        }
-
-        .h4 b {
-            font: 400 1.6rem/1 var(--ff);
-            color: var(--l)
-        }
-
-        .h4 em {
-            font-style: normal;
-            font-weight: 600;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap
-        }
-
-        .h4 s {
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            height: 3px;
-            border-radius: 0 3px 3px 0;
-            background: var(--ac);
-            width: 0;
-            transition: width .5s
-        }
-
-
-        /* transition entre circuits : pause sombre + portail qui s'ouvre sur le circuit suivant */
-        .rw {
-            position: relative;
-            height: 220vh;
-            background: #0b1a12
-        }
-
-        .stg {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            height: 100svh;
-            display: grid;
-            place-items: center;
-            text-align: center;
-            overflow: hidden;
-            color: #fff;
-            padding: 0 20px
-        }
-
-        .stg:before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(60% 80% at 50% 115%, color-mix(in srgb, var(--ac) 40%, transparent), transparent 70%)
-        }
-
-        .bi {
-            position: relative;
-            opacity: 0;
-            transform: translateY(26px);
-            transition: opacity .9s, transform .9s cubic-bezier(.2, .7, .2, 1)
-        }
-
-        .stg.in .bi {
-            opacity: 1;
-            transform: none
-        }
-
-        .rw .hero {
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            height: 100svh;
-            min-height: 0;
-            margin-top: -100vh;
-            margin-top: -100svh
-        }
-
-        .bj {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            margin-bottom: 22px
-        }
-
-        .bj i {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #ffffff33
-        }
-
-        .bj i.d {
-            background: #ffffffa0
-        }
-
-        .bj i.n {
-            background: var(--ac);
-            box-shadow: 0 0 0 6px color-mix(in srgb, var(--ac) 35%, transparent)
-        }
-
-        .bk {
-            margin: 0;
-            font-size: .95rem;
-            opacity: .85
-        }
-
-        .bn {
-            margin: 0 0 14px;
-            font: var(--fw, 400) clamp(5rem, 17vw, 10rem)/1 var(--ff, "Young Serif", Georgia, serif);
-            color: transparent;
-            -webkit-text-stroke: 2px var(--l, #fff)
-        }
-
-        .ch:not(.c0) {
-            background: #0b1a12
-        }
-
-        .wb {
-            background: var(--bg);
-            padding-bottom: 72px;
-        }
-
-        /* chiffres + a propos */
-        /* Madagascar in figures - Editorial & Timeless */
-        .fig {
-            background: #07130d;
-            color: #fff;
-            padding: 110px clamp(16px, 4vw, 40px);
-            position: relative;
-        }
-
-        .fig>* {
-            max-width: 1100px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .fig-head {
-            margin-bottom: 48px;
-            padding-bottom: 24px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .fig-kicker {
-            display: block;
-            font-size: 0.78rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: #0aa89e;
-            margin-bottom: 8px;
-        }
-
-        .fig-head h2 {
-            font: 400 clamp(2.2rem, 5vw, 3.4rem)/1.05 "Rozha One", Georgia, serif;
-            margin: 0;
-            color: #fff;
-            letter-spacing: -0.01em;
-        }
-
-        .fig-sub {
-            font-size: 0.95rem;
-            line-height: 1.55;
-            color: rgba(255, 255, 255, 0.65);
-            margin: 0;
-            max-width: 44ch;
-        }
-
-        .fg {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 16px;
-        }
-
-        .fg div {
-            position: relative;
-            padding: 26px 24px 28px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-top: 2px solid var(--k);
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 148px;
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity .7s cubic-bezier(0.16, 1, 0.3, 1),
-                transform .7s cubic-bezier(0.16, 1, 0.3, 1),
-                background .3s,
-                border-color .3s;
-        }
-
-        .fg div.in {
-            opacity: 1;
-            transform: none;
-        }
-
-        .fg div:hover {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.16);
-            border-top-color: var(--k);
-            transform: translateY(-3px);
-        }
-
-        .fg-idx {
-            font-family: monospace;
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
-            color: var(--k);
-            opacity: 0.85;
-            margin-bottom: 12px;
-        }
-
-        .fg b {
-            display: block;
-            margin-bottom: 8px;
-            font: 400 clamp(2rem, 3.4vw, 2.6rem)/1 "Rozha One", Georgia, serif;
-            color: #fff;
-            letter-spacing: -0.01em;
-        }
-
-        .fg p {
-            margin: 0;
-            color: rgba(255, 255, 255, 0.75);
-            font-size: 0.94rem;
-            line-height: 1.45;
-        }
-
-        .ab {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 80px clamp(16px, 4vw, 40px) 0
-        }
-
-        .ab p {
-            max-width: 62ch;
-            font-size: 1.15rem;
-            margin: 0
-        }
-
-        footer {
-            padding: 70px 20px 90px;
-            text-align: center;
-            color: var(--mut);
-            font-size: .9rem
-        }
-
-        #pill {
-            position: fixed;
-            z-index: 9;
-            top: calc(env(safe-area-inset-top, 0px) + 12px);
-            right: 14px;
-            padding: 8px 16px;
-            border-radius: 99px;
-            background: var(--card);
-            border: 1px solid var(--ln);
-            font-weight: 700;
-            font-size: .9rem;
-            opacity: 0;
-            transition: opacity .4s
-        }
-
-        #pill.v {
-            opacity: 1
-        }
-
-        #bar {
-            position: fixed;
-            z-index: 10;
-            top: env(safe-area-inset-top, 0px);
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: var(--ac);
-            transform: scaleX(0);
-            transform-origin: 0 50%
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-
-            *,
-            :before,
-            :after {
-                animation: none !important;
-                transition-duration: .01ms !important;
-                transition-delay: 0s !important
-            }
-
-            .bl {
-                transform: none !important
-            }
-
-            .rw {
-                height: auto
-            }
-
-            .rw .hero {
-                position: relative;
-                height: auto;
-                min-height: 92vh;
-                margin-top: 0
-            }
-
-            .stg {
-                display: none
-            }
-        }
-
-        .sec:after {
-            content: "";
-            display: block;
-            height: 34vh;
-            margin-top: -34vh;
-            position: relative;
-            z-index: 0;
-            pointer-events: none;
-            background: linear-gradient(#0b1a1200, #0b1a12)
-        }
-
-        .sr {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            clip: rect(0 0 0 0);
-            white-space: nowrap
-        }
-
-        footer a {
-            color: inherit;
-            text-underline-offset: 3px
-        }
-
-        a:focus-visible {
-            outline: 3px solid var(--ac);
-            outline-offset: 3px;
-            border-radius: 2px
-        }
-
-        /* ================= Loading Screen ================= */
-        #loader {
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            background: #0b1a12;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 1;
-            visibility: visible;
-            transition: opacity .65s cubic-bezier(0.16, 1, 0.3, 1), visibility .65s ease;
-        }
-
-        #loader.done {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .ldr-box {
-            text-align: center;
-            padding: 32px 24px;
-            max-width: 360px;
-            width: 90%;
-        }
-
-        .ldr-tag {
-            display: inline-block;
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: var(--ac);
-            margin-bottom: 12px;
-        }
-
-        .ldr-title {
-            font-family: var(--ff, "Young Serif", Georgia, serif);
-            font-size: 2.1rem;
-            line-height: 1.1;
-            color: var(--fg);
-            margin: 0 0 10px;
-            letter-spacing: -0.01em;
-        }
-
-        .ldr-sub {
-            font-size: 0.82rem;
-            color: var(--mut);
-            margin: 0 0 32px;
-            letter-spacing: 0.05em;
-        }
-
-        .ldr-track {
-            width: 160px;
-            height: 2px;
-            background: rgba(255, 255, 255, 0.08);
-            margin: 0 auto 16px;
-            border-radius: 99px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .ldr-bar {
-            width: 0%;
-            height: 100%;
-            background: linear-gradient(90deg, var(--tea), var(--ac));
-            border-radius: 99px;
-            transition: width .28s ease-out;
-        }
-
-        .ldr-status {
-            font-size: 0.72rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: rgba(157, 179, 164, 0.7);
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Go Travel – Five circuits across Madagascar</title>
+  <meta name="description" content="Five guided circuits across Madagascar, from 10 to 14 days: Betsileo highlands, East, Makay Massif, North and West. Day-by-day itineraries by Go Travel, Antananarivo.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://go-travel-circuit.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Go Travel">
+  <meta property="og:title" content="Five journeys across Madagascar">
+  <meta property="og:description" content="Five guided circuits across Madagascar, from 10 to 14 days: Betsileo highlands, East, Makay Massif, North and West. Day-by-day itineraries by Go Travel, Antananarivo.">
+  <meta property="og:url" content="https://go-travel-circuit.vercel.app/">
+  <meta property="og:image" content="https://go-travel-circuit.vercel.app/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TravelAgency",
+  "name": "Go Travel",
+  "url": "https://go-travel-circuit.vercel.app/",
+  "image": "https://go-travel-circuit.vercel.app/images/share.jpg",
+  "telephone": "+261 20 22 456 55",
+  "email": "go.travel@blueline.mg",
+  "foundingDate": "2008-10",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Espace commercial Hi Pole",
+    "addressLocality": "Antananarivo",
+    "addressCountry": "MG"
+  },
+  "sameAs": [
+    "https://gotravelmadagascar.com"
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "TouristTrip",
+        "name": "Discovery of Betsileo Area",
+        "description": "Meet the Betsileo, one of Madagascar's 18 ethnic groups and one of the few to keep their traditional civilization alive. Their highlands hold the country's only tea plantation. Their woodworkers are known for artistic sculpture: the Zafimaniry, a Betsileo sub-group, still build in wood and decorate it by hand, a know-how UNESCO listed as intangible cultural heritage in 2002.",
+        "url": "https://go-travel-circuit.vercel.app/#betsileo"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "TouristTrip",
+        "name": "Luxuriant East of Madagascar",
+        "description": "Here nature is protected, with a rich endemic fauna and sumptuous landscapes. Let yourself be guided by the beauty of Andasibe-Mantadia National Park, then by the calm of Akanin'ny Nofy, the “nest of dreams”. The boat trip along the Pangalanes Canal and the beaches of Sainte Marie will amaze you.",
+        "url": "https://go-travel-circuit.vercel.app/#east"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "TouristTrip",
+        "name": "Exploring the Makay Massif",
+        "description": "The Makay is a massif of eroded, ruin-like rock dating from the Jurassic era, in the centre-west of Madagascar. It covers 150 × 50 km, separated from Isalo by the Mangoky river, between the Beroroha region to the south-east and the Mandabe region to the north-west.",
+        "url": "https://go-travel-circuit.vercel.app/#makay"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "TouristTrip",
+        "name": "Discovery of the North of Madagascar",
+        "description": "The North brings together every kind of site: the rainforest of Amber Mountain National Park, tsingy like those of the West, and the island of Nosy Be, where you can relax and enjoy many activities.",
+        "url": "https://go-travel-circuit.vercel.app/#north"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "TouristTrip",
+        "name": "The Famous West: Tsiribihina, Baobabs and Bemaraha Tsingy",
+        "description": "From Antananarivo to Morondava, discover the West of Madagascar: a barge on the Tsiribihina river, a waterfall, a warm welcome from local people, endemic flora and fauna, and the famous Tsingy de Bemaraha, a UNESCO World Heritage site. Then come the magnificent Avenue of the Baobabs at sunset and the Kirindy Reserve.",
+        "url": "https://go-travel-circuit.vercel.app/#west"
+      }
+    }
+  ]
+}
+  </script>
 </head>
-
 <body>
-    <div id="loader" aria-hidden="true">
-        <div class="ldr-box">
-            <span class="ldr-tag">Madagascar</span>
-            <h2 class="ldr-title">Go Travel</h2>
-            <p class="ldr-sub">Circuits of Madagascar</p>
-            <div class="ldr-track">
-                <div class="ldr-bar" id="ldrBar"></div>
-            </div>
-            <div class="ldr-status" id="ldrStatus">Loading experience...</div>
-        </div>
-    </div>
-    <h1 class="sr">Go Travel – Circuits of Madagascar</h1>
-    <i id="bar" aria-hidden="true"></i>
-    <div id="pill" aria-hidden="true"></div>
-    <main id="app"></main>
-    <section class="fig">
-        <div class="fig-head">
-            <div>
-                <span class="fig-kicker">Key Facts & Endemism</span>
-                <h2>Madagascar in figures</h2>
-            </div>
-            <p class="fig-sub">An extraordinary sanctuary of ancient evolution, unique biodiversity, and rich cultural
-                heritage.</p>
-        </div>
-        <div class="fg" id="fg"></div>
+  <a class="skip" href="#circuits">Skip to the circuits</a>
+  <header class="top">
+    <a class="logo" href="#top">Go Travel</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        <a href="#betsileo" style="--c:var(--betsileo)">Betsileo</a>
+        <a href="#east" style="--c:var(--east)">East</a>
+        <a href="#makay" style="--c:var(--makay)">Makay</a>
+        <a href="#north" style="--c:var(--north)">North</a>
+        <a href="#west" style="--c:var(--west)">West</a>
+        <a class="plain" href="#about">About</a>
+        <a class="btn" href="#plan">Plan your trip</a>
+      </nav>
+    </details>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img src="images/1-8-1080.webp" srcset="images/1-8-640.webp 640w, images/1-8-1080.webp 1080w, images/1-8-1800.webp 1800w" sizes="(min-aspect-ratio: 16/10) 100vw, 160vw" width="1800" height="1013" alt="The RN7 running straight towards the granite peaks of the highlands" fetchpriority="high" decoding="async">
+      <h1>Five journeys across Madagascar</h1>
+      <div class="milestone">
+        <p class="milestone-cap">Madagascar</p>
+        <ul>
+          <li><a href="#betsileo" style="--c:var(--betsileo)"><b>Betsileo</b> <span>10 days</span></a></li>
+          <li><a href="#east" style="--c:var(--east)"><b>East</b> <span>13 days</span></a></li>
+          <li><a href="#makay" style="--c:var(--makay)"><b>Makay</b> <span>14 days</span></a></li>
+          <li><a href="#north" style="--c:var(--north)"><b>North</b> <span>12 days</span></a></li>
+          <li><a href="#west" style="--c:var(--west)"><b>West</b> <span>14 days</span></a></li>
+        </ul>
+      </div>
     </section>
-    <section class="ab">
-        <h2>About Go Travel</h2>
-        <p>Created in October 2008 and operational since January 2009, Go Travel holds its travel agency and tour
-            operator licence since May 2009. It is a travel agency, a destination management company, a car rental
-            company and the Madagascar agent of Europ Assistance, run by an experienced Malagasy team who know the
-            country and its customs. Its aim: offer different ways of discovering Madagascar, with cultural awareness
-            and biodiversity preservation through responsible tourism.</p>
+
+    <section class="choose" id="circuits" aria-labelledby="choose-t">
+      <figure class="island">
+        <svg viewBox="-30 -6 440 712" role="img" aria-label="Map of Madagascar with the five circuits">
+          <defs><path id="island" d="M59.3 433.8L59.6 430.4L63 423.5L68.1 417.7L69.6 414.3L69.6 409L66.1 406.2L64.9 403.7L66.7 399.2L66.4 395.5L67.8 394.4L68.4 392.2L70.2 391.1L70 389.2L67.4 382.8L65.2 380.7L63.5 376.8L58.4 369.4L59.4 355.2L56 345.5L49.6 336.3L49.2 324.9L47.3 315.2L49 303.5L43.9 295.1L43.6 292.4L44.6 287.8L47.9 281.7L49 281.5L53.8 273.5L54.5 269.7L55.9 269.7L58.6 263.6L67.6 250.1L68.1 247.8L66.7 243.6L67.6 241.9L68.1 243.4L69.1 239.3L66.1 232L67.9 229L68.3 224.8L72.7 223.8L84.8 224.6L88.4 226.1L89.4 224.6L92.8 223.5L92.3 223.1L96.5 220.9L101.1 214.5L107.1 211.2L108.6 216.9L108.6 220.6L110.1 220.5L113.7 217.7L113.9 216.5L112 214.8L112.5 213.7L121.5 212.1L122.4 214.2L122.1 217L122.7 216.6L123.4 217.5L123.4 214L124.8 212.1L125.1 209.5L123.9 207.5L127.3 204.1L132.4 205.8L137 203.7L139.4 203.7L139.9 207L145 208.1L144.2 206.3L145.2 204L142.3 205.7L142.7 204.6L145.4 201.5L148.6 200.2L153 200.8L153.5 202.9L151.7 206L156.4 213L157.5 213.8L157.8 211.8L158.7 212.9L160 213L160 210.1L161.4 210L163.9 212.8L164.4 212.5L162.9 209L160 206.7L155.9 205.8L158.5 202.6L158.1 200.8L156.3 200.5L157.6 196.5L164.6 189.5L164.9 190.6L170.4 186.2L174 185.8L171.9 185L172.3 183.9L175 183.2L183.3 176.3L187.4 174.7L188.9 179.1L192.7 181.8L189.6 185.3L186.9 191.3L187.1 192.5L188.9 189.8L200 186.7L200 185.5L198.3 184.8L196.9 179.8L194.4 180.3L194.7 177.9L193.2 177.7L191.7 174.7L193.4 171.7L198.8 167.3L200.5 163.5L202.9 161.2L206.6 159.6L206.5 157.4L203.8 158.8L202.6 157.4L210.1 148.6L211.1 148.2L212.6 150.6L212.4 154.1L213.6 156L209 163.3L208.5 169.4L209.4 170.4L211.9 169L213.8 165L215.2 163.9L215.7 164.3L216 161.7L219.9 153L226.7 143.3L228.8 146.2L232.3 148.1L232.7 150.5L233.4 148.6L232.3 147.1L233.7 146L235.9 147.1L236.4 153.1L237.5 150.3L236.9 146.5L232.9 143.3L228.8 144.6L227.1 142.2L224.7 145L223.2 142.2L223.8 140.7L222.3 137.4L223.2 131.9L225.7 129.5L226.6 126.2L227.6 125.8L229.8 127.5L233.7 126.6L234.2 124.3L233.7 121.7L232 120L232.7 119.3L237.1 122.1L235.4 128.1L235.6 131.3L236.6 130.8L236.6 129.2L238 128.1L236.9 125.4L238.8 121.6L238.6 119.2L233.5 115.2L237.1 112.6L232.5 109.9L230.5 104.2L230.8 101.5L233 100.5L231.5 98.9L231.8 95.1L232.5 94.1L234.2 94.5L234.7 91.1L235.6 90.3L236.6 90.8L235.6 92.2L235.9 92.9L236.9 92.6L237.1 94L238.8 92.2L237.8 90.8L239.7 90.8L241 95L243.1 94.8L244.6 100.8L245.6 101.4L244.9 102.3L245.5 103.3L248.2 105L250.6 104.9L252.4 102.8L251.7 101.5L252.1 98.1L253.5 95L252.1 92.3L253.6 92.2L255 94.3L256.5 91.2L259.6 90.8L259.6 89.8L261.6 91.1L259.2 85.8L259.2 83.1L262 86.2L265 87.3L270 86.6L273.2 84.2L274.4 82.6L273.5 81.6L276.1 78L275.1 73.9L276.3 69L279.1 63L280.9 61.4L281.5 55.6L279.7 52.5L279 49.1L277.3 47.3L278.3 43.2L277.4 42.5L276.1 43.2L276.1 41.8L273 36.8L272.9 37.7L270.8 36.8L272.9 34.8L276.8 35.7L279.7 39.7L281 39L282.9 31.6L284.8 31.3L286.8 28.9L287.5 29.8L289.4 27.2L290.7 27.5L291.6 25.8L291.2 24.1L293.1 22.6L290.4 19.9L288 19.9L291.2 17.5L294.3 20.3L294 18.2L292.3 17.2L295.1 12.6L296.8 12.4L298.6 14.3L300.1 18.3L301.3 24.9L299.2 22.9L297.2 24L296.2 22L295 23.1L295.5 24L294.5 26.1L297.5 27L296.7 29.1L298.2 27.8L299.1 28.9L298.7 29.8L300.3 30L301.3 28.7L300.8 26.7L301.6 26.2L303.7 28.7L305.2 33.7L305.9 32.6L307.9 32.4L309.4 35.1L306.9 35.4L308.6 37.1L310.1 36L311.3 39.1L311.8 41.5L311.7 42.1L310.8 41.5L310.6 39.5L311.1 43.7L310.3 46.4L310.8 47.9L312 47.3L314.6 49.7L315.6 52.8L314.6 55.3L316.3 55.3L317.6 52L318.8 52.2L318.5 52.8L321.5 54.9L322.5 58.8L324.9 59.4L323.9 61.2L326.5 63.1L328.2 66.7L328.3 76.6L329.7 78.6L329.9 82.3L332.1 82.3L332.4 83.1L332.9 89.8L334.5 92.6L334.5 95L335.7 95.7L335.5 98.8L337.7 104.2L339.2 119.3L338.5 125.1L341.1 130.8L339.9 137.9L342.3 150.3L342 152L340.9 152.5L343.1 154.2L347.7 166.6L354 176L354.7 181.1L353.9 187.2L352.8 188.5L351.3 195L347.1 203.2L346.9 205.6L341.8 213.6L338.9 214.3L337.2 211L336 211.1L332.8 208L332.1 203.5L329.5 200.9L329.9 196.4L326.3 192.5L326.3 186.1L317.6 187.3L313.9 192.2L314.9 196.4L314.2 199.1L315.7 201L318.3 209.7L315.9 216L316.3 219.3L318.1 221.9L322.5 224L323.9 227L322.7 233.7L323.1 235.4L324.4 236.5L324.1 242L321.4 247L317.8 250.4L318 252.7L320 255.8L323.4 256.4L312.3 259.9L308.6 267.1L304 279.2L303.7 282.7L305.2 285.9L307.7 301.4L303.1 318.4L304.5 322.8L301.8 326.3L300.6 336.2L295.1 347.8L292.8 357.1L287.3 368.3L283.1 384L276.9 399.2L275.4 410.1L273.9 414.7L272.3 412.8L271.8 413.3L273.4 416.9L266.7 432.3L258.2 461.6L256.7 464L256.9 464.7L257.9 464.3L257.9 465.7L254.3 476.2L253.3 482.7L246 504.8L231.7 539.1L228.6 560.1L225.2 570.5L224 577.8L218.4 594.5L217.4 593.2L216.3 594.9L218.2 595.7L218.4 597.1L216 607.6L213.5 614.4L210.4 617.2L206.6 628.5L204.4 628.5L205.1 631.3L203.9 639.3L198.6 650.8L198.3 653.9L195.2 657.3L195.1 661.7L194.1 658.9L193.2 663.4L191 664.4L187.4 668.3L185.7 667.1L178.2 672.7L176.9 672.5L172.8 674.2L160.2 673.2L153 674.9L131.1 685.4L126.5 689.7L123.4 690.9L121 693L102.3 694.9L101 694.2L100.1 691.5L93.6 688.6L90.2 684.7L83.6 680.7L64.7 677.9L61.3 672.7L65.4 676.1L66.2 676.1L66.4 674.4L58.9 671.4L56.2 668.3L52.4 667.4L48 663.8L47.3 658.3L43.4 652.1L43.4 645.9L40.4 642.6L39.7 640.3L33.4 635.3L31.9 631.8L31 624.2L31.7 615.6L30.8 610.8L31.5 609L29.5 603.1L30.3 597L35.4 593.5L34.6 591.4L35.9 588.2L29.6 581.9L27.6 568.8L23 565.1L17 557.1L15 547.2L13.5 544.4L13.1 536.3L10.6 526.7L13 525.8L14 526.7L14.3 526L14 523.3L12.3 523.3L11.6 516.8L12.5 513L13.6 512L13.8 508.7L14.3 508.2L14.8 508.9L14.7 511.6L15.5 510.3L15.9 503.4L20.5 498.1L22.3 498.6L22.3 485.3L24 480.5L24.7 481.3L27.8 478.8L32.2 478.3L34.7 479.1L38.5 476.2L40.9 468.8L42.6 459.1L45.6 453.4L49 451.3L51.6 446.5L53.3 439.9L54.5 438.3L54.8 439.7L56.5 436.1ZM328.8 254L329.7 251.1L332.1 249.6L331.9 250.7L326.6 263.3L322.7 269.7L322.5 267L324.3 260.9ZM252.1 83.1L253.6 84.4L252.4 85.8L247.5 84.3L247 85L245.8 83.1L246 78.5L245.3 78.2L245.8 77.6L249.5 78.2L248.9 75.6L249.7 74.8L251.7 75.6L251.2 77.3L253.1 80.6Z"/></defs>
+          <use href="#island" class="land"/>
+          <g class="route" data-route="betsileo" style="--c:var(--betsileo)"><path class="case" d="M214.2,360.5C210.8 367.4 192.5 396.9 190.5,408.5C188.6 420.1 200 430.2 200.4,441.5C200.9 452.8 195.5 478.2 193.4,487.5C191.3 496.8 190.8 500.8 185.8,506.5C180.8 512.2 168.6 522.4 158.4,527.5C148.1 532.6 120.3 540.4 113.9,542.5"/><path class="m-c" d="M214.2,360.5C210.8 367.4 192.5 396.9 190.5,408.5C188.6 420.1 200 430.2 200.4,441.5C200.9 452.8 195.5 478.2 193.4,487.5C191.3 496.8 190.8 500.8 185.8,506.5C180.8 512.2 168.6 522.4 158.4,527.5C148.1 532.6 120.3 540.4 113.9,542.5"/></g>
+          <g class="route" data-route="east" style="--c:var(--east)"><path class="case" d="M214.2,360.5C220.2 360.6 245.6 362.6 256.2,361.5C266.8 360.4 283.8 353.8 288.4,352.5"/><path class="m-c" d="M214.2,360.5C220.2 360.6 245.6 362.6 256.2,361.5C266.8 360.4 283.8 353.8 288.4,352.5"/><path class="m-b" d="M288.4,352.5C289.5 350.7 294.4 344.3 296.4,340C298.4 335.7 301.7 325 302.6,322.5"/><path class="m-p" d="M302.6,322.5Q322.8 296.7 324.3,264"/><path class="m-p" d="M324.3,264Q253.8 294.6 214.2,360.5"/></g>
+          <g class="route" data-route="makay" style="--c:var(--makay)"><path class="case" d="M209.2,360.5C205.8 367.4 187.5 396.9 185.5,408.5C183.6 420.1 195 430.2 195.4,441.5C195.9 452.8 190.5 478.2 188.4,487.5C186.3 496.8 185.8 500.8 180.8,506.5C175.8 512.2 163.6 522.4 153.4,527.5C143.1 532.6 116.9 546.6 108.9,542.5C101 538.4 99.2 505.2 97.6,499"/><path class="m-c" d="M209.2,360.5C205.8 367.4 187.5 396.9 185.5,408.5C183.6 420.1 195 430.2 195.4,441.5C195.9 452.8 190.5 478.2 188.4,487.5C186.3 496.8 185.8 500.8 180.8,506.5C175.8 512.2 163.6 522.4 153.4,527.5C143.1 532.6 116.9 546.6 108.9,542.5C101 538.4 99.2 505.2 97.6,499"/><path class="m-w" d="M97.6,499C98.1 495.2 100.8 476.3 101.4,472.5"/></g>
+          <g class="route" data-route="north" style="--c:var(--north)"><path class="m-p" d="M214.2,360.5Q308.8 208.1 297.4,29"/><path class="case" d="M297.4,29C296.4 30.9 289.4 39.4 290.3,42.5C291.2 45.6 303.6 48.1 303.5,51C303.4 53.9 296.6 56.6 289.8,62.5C283 68.4 261 87.8 256.2,92"/><path class="m-c" d="M297.4,29C296.4 30.9 289.4 39.4 290.3,42.5C291.2 45.6 303.6 48.1 303.5,51C303.4 53.9 296.6 56.6 289.8,62.5C283 68.4 261 87.8 256.2,92"/><path class="m-b" d="M256.2,92C255.1 90.6 252.3 82.1 248.2,82.5C244.1 82.9 230.8 93.2 227.9,95"/><path class="m-p" d="M248.2,82.5Q186.7 216.1 214.2,360.5"/></g>
+          <g class="route" data-route="west" style="--c:var(--west)"><path class="case" d="M214.2,360.5C210.8 367.4 204.4 404.1 190.5,408.5C176.6 412.9 127.3 393.5 116.8,391"/><path class="m-c" d="M214.2,360.5C210.8 367.4 204.4 404.1 190.5,408.5C176.6 412.9 127.3 393.5 116.8,391"/><path class="m-b" d="M116.8,391C116 392.6 114.6 401.9 111.1,402.5C107.6 403.1 97.6 395.4 92.2,395C86.8 394.6 76 399.3 73.3,400"/><path class="case" d="M73.3,400C75 396 83.8 376 85.6,372"/><path class="m-c" d="M73.3,400C75 396 83.8 376 85.6,372"/><path class="case" d="M85.6,372C83.8 376 74.6 393.4 73.3,400C72 406.6 78.3 414.4 76.6,418.5C74.9 422.6 63.6 427.5 61.5,429"/><path class="m-c" d="M85.6,372C83.8 376 74.6 393.4 73.3,400C72 406.6 78.3 414.4 76.6,418.5C74.9 422.6 63.6 427.5 61.5,429"/><path class="m-p" d="M61.5,429Q148.8 419.2 214.2,360.5"/></g>
+          <circle cx="214.2" cy="360.5" r="6"/>
+          <text x="224.2" y="350.5">Antananarivo</text>
+        </svg>
+      </figure>
+      <div class="choose-text">
+        <h2 id="choose-t">Which one is yours?</h2>
+        <p>Every circuit leaves from Antananarivo and comes back to it. Pick the one that matches what you want to see.</p>
+        <ul class="wishes">
+          <li><a href="#betsileo" data-for="betsileo" style="--c:var(--betsileo)"><b>Villages, woodcarving and canyon hikes</b><span>Betsileo, 10 days</span></a></li>
+          <li><a href="#east" data-for="east" style="--c:var(--east)"><b>Rainforest lemurs, then a beach to rest</b><span>East, 13 days. Whales from July to October</span></a></li>
+          <li><a href="#makay" data-for="makay" style="--c:var(--makay)"><b>A remote trek with nights under canvas</b><span>Makay, 14 days. June to September only</span></a></li>
+          <li><a href="#north" data-for="north" style="--c:var(--north)"><b>Red tsingy, islands and snorkelling</b><span>North, 12 days</span></a></li>
+          <li><a href="#west" data-for="west" style="--c:var(--west)"><b>A river descent, baobabs and tsingy</b><span>West, 14 days</span></a></li>
+        </ul>
+      </div>
     </section>
-    <footer>Go Travel · Espace commercial Hi Pole, Antananarivo<br><a href="tel:+261202245655">+261 20 22 456 55</a> ·
-        <a href="mailto:go.travel@blueline.mg">go.travel@blueline.mg</a> · <a
-            href="https://gotravelmadagascar.com">gotravelmadagascar.com</a>
-    </footer>
-    <script>(() => {
-            /* IMG[circuit][0] = hero, IMG[circuit][1..n] = day 1..n (URL or data: URI) ; circuits : 0 Betsileo, 1 East, 2 Makay, 3 North, 4 West */
-            const IMG = [
-                ['1-1.jpg', '1-2.avif', '1-3.jpeg', '1-4.jpg', '1-5.JPG', '1-6.jpg', '1-7.jpg', '1-8.avif', '1-9.jpg'],
-                ['2-1.avif', '2-2.jpg', '2-3.jpg', '2-4.jpg', '2-5.jpg', '2-6.jpg', '2-7.jpg', '2-8.avif'],
-                ['3-1.webp', '3-2.avif', '3-3.jpg', '3-4.webp', '3-5.jpg', '3-6.avif', '3-7.jpg', '3-8.webp', '3-9.avif'],
-                ['4-1.jpg', '4-2.jpg', '4-3.png', '4-4.jpg', '4-5.jpeg', '4-6.jpg', '4-7.webp', '4-8.jpeg', '4-9.webp', '4-10.jpg'],
-                ['5-1.avif', '5-2.JPG', '5-3.jpg', '5-4.webp', '5-5.jpg', '5-6.jpg', '5-7.jpg', '5-8.jpg']
-            ];
-            /* m : style de timeline (aucun = ligne tracee par un vehicule, 1 a 4 = indicateurs) ; v : vehicule par etape (p = avion, c = voiture) ; d : [titre, texte, jours, nuit] */
-            const C = [
-                {
-                    k: 'Betsileo', t: 'Discovery of<br>Betsileo Area', n: ['10 days', '9 nights'], h: 20, s: 17, v: 'pccccccc',
-                    lead: "Meet the Betsileo, one of Madagascar's 18 ethnic groups and one of the few to keep their traditional civilization alive. Their highlands hold the country's only tea plantation, and their woodworkers are known for artistic sculpture: the Zafimaniry, a Betsileo sub-group, still build in wood and decorate it by hand, a know-how UNESCO listed as intangible cultural heritage in 2002.",
-                    hl: ['Discovery of the highlands', 'Meet and discover the Betsileos', 'Descent of the Matsiatra river and the only tea plantation in Madagascar', 'Hiking in the famous Isalo National Park'],
-                    d: [["Antananarivo – Antsirabe – Ambositra", "Welcome and transfer to the hotel. The next day, drive along the national road N°7, stop at Antsirabe, then continue to Ambositra.", "1–2"],
-                    ["Ambositra", "Transfer to the village of Ifasina, then trek to the first Zafimaniry village. Back in Ambositra in the afternoon.", "3"],
-                    ["Ambositra – Fianarantsoa", "A short visit to Ambositra's handcraft market before continuing to Fianarantsoa.", "4"],
-                    ["Fianarantsoa – Mahatsiatra River", "Float down the Mahatsiatra in a traditional pirogue past typical Betsileo villages, then visit Sahambavy, the only tea plantation in Madagascar.", "5"],
-                    ["Fianarantsoa – Ranohira", "Drive to Ambalavao for the mythical Antemoro paper and Malagasy embroidery, and the Anja community reserve, a lemur park.", "6"],
-                    ["Ranohira · Isalo National Park", "Discover Isalo National Park: bush, natural swimming pool and canyon.", "7"],
-                    ["Ranohira – Antsirabe – Antananarivo", "Early departure back to the highlands, passing Ambalavao and Fianarantsoa again, with a night in Antsirabe. Then continue to Antananarivo and enjoy a sundowner at a restaurant.", "8–9"],
-                    ["Antananarivo", "According to your flight schedule, transfer to the airport and assistance.", "10"]]
-                },
-                {
-                    k: 'East', t: 'Luxuriant East<br>of Madagascar', n: ['13 days', '12 nights'], h: 150, s: 8, v: 'ccccpcp',
-                    lead: "Here nature is protected, with an endemic and rich fauna and sumptuous landscapes. Let yourself be guided by the beauty of Andasibe-Mantadia National Park, the calm and sweetness of the little paradise of Akanin'ny Nofy, the nest of dreams. The boat trip along the Pangalanes Channel and the stunning beaches of Sainte Marie will amaze you.",
-                    hl: ['Fauna and flora', 'The biggest lemurs, the Indri Indri', 'Cruise through the Pangalanes Channel', 'Relax at Sainte Marie', 'Whales, from July to October'],
-                    d: [["Antananarivo – Andasibe", "Arrival and welcome at the hotel, then drive to Andasibe.", "1–2"],
-                    ["Andasibe", "Morning in Andasibe National Park, afternoon at the Vakona private reserve.", "3"],
-                    ["Andasibe – Manambato – Ampasindava", "Drive to Manambato, then cruise on the Pangalanes Channel: one hour of navigation, lunch aboard the Reine Tina and afternoon swimming. Dinner and night on board in the cabins.", "4–5", "at the hotel, then on board"],
-                    ["Ampasindava – Akanin'ny Nofy – Ambavarano", "Visit the park, the village of Andranokoditra and the Vohibola forest. Then the mini workshop, school and clinic of Ambavarano, ending at the sacred place, with lunch and swimming.", "6–7", "on board"],
-                    ["Ambavarano – Tamatave – Sainte Marie", "Breakfast, then Tamatave and a city tour of this economic hub. The next day, flight to Sainte Marie.", "8–9"],
-                    ["Sainte Marie", "Relax time, with the possibility of doing activities.", "10–11"],
-                    ["Sainte Marie – Antananarivo – Home", "Flight to Antananarivo, then a city tour or the handcraft market if time allows. Transfer to the airport and flight back home.", "12–13"]]
-                },
-                {
-                    k: 'Makay', t: 'Exploring the<br>Makay Massif', n: ['14 days', '13 nights', 'June to September'], h: 0, s: 4, v: 'cccccccp',
-                    lead: "The Makay is a massive ruiniform dating from the Jurassic era, in the Center-West of Madagascar, covering 150 x 50 km. It is separated from Isalo by the Mangoky river and lies between the Beroroha region in the South-East and the Mandabe region in the North-West.",
-                    hl: ['Period from June to September', 'Discovery of the high ground and its landscapes', 'Immersion and trek in the Makay Massif', 'Professional and native team of the region', 'Security during the trek', 'Hotels selected throughout the RN7'],
-                    d: [["Antananarivo – Ambositra", "Arrival, welcome and transfer to the hotel. The next day, take the RN7, pass Antsirabe and continue to Ambositra.", "1–2"],
-                    ["Ambositra – Ambalavao – Ranohira", "Continue south, passing Ambalavao, the gate of the South. Visit the Anja reserve, continue to Ranohira and meet the team who will take you through the Makay massif.", "3–4"],
-                    ["Ranohira – Beroroha – Beronono", "Early start after the briefing: about 6 hours of track. Cross the Mangoky river by motorized ferry to Beroroha, then 65 km of track to the village of Beronono.", "5", "at the Makay river bivouac"],
-                    ["Beronono – Morafeno – Nosilahy", "Four days of immersion in a real sanctuary for flora and fauna. Visit the Mahatiny cave paintings and head for the summit, then discover the narrow canyon of Ambanitelo, the ridge and the plateau, with views of the Nosilahy lakes.", "6–7", "at the bivouac"],
-                    ["Nosilahy – Sariaka – Beronono", "A full day in the canyons: the Nosilahy gorges, the Behetaheta forest and the second Sakamanitra canyon. Then visit lake Sariaka and trek to the summit for a view of both lakes, before returning to Beronono.", "8–9", "under tent"],
-                    ["Beronono – Ranohira – Fianarantsoa", "Back to civilization: you leave the Makay and its adventure. After a night of rest, road to the highlands.", "10–11"],
-                    ["Fianarantsoa – Antsirabe – Antananarivo", "Short city tour of Fianarantsoa and on to Antsirabe. Then a city tour by rickshaw and Antananarivo with a sunset at a restaurant.", "12–13"],
-                    ["Antananarivo", "Half-day city tour with a historian guide and the Digue handcraft market, then transfer to the airport.", "14"]]
-                },
-                {
-                    k: 'North', t: 'Discovery of the<br>North of Madagascar', n: ['12 days', '11 nights'], h: 180, s: 9, v: 'pccccccp',
-                    lead: "The North gathers all the sites: the Amber Mountain wet national park, Tsingy like those of the West, and the island of Nosy Be where you can relax and enjoy many activities.",
-                    hl: ['Fauna and flora in the national parks', 'The exceptional Red Tsingy', 'Tsingy in the Ankarana national park', 'The seaside of Nosy Be'],
-                    d: [["Home – Antananarivo – Diego-Suarez", "Arrival at Ivato Airport, welcome and transfer to the hotel. The next day, flight to Diego-Suarez (Antsiranana), a cosmopolitan city with a striking diversity of population.", "1–2"],
-                    ["Diego-Suarez – Three Bays – Joffreville", "Discover the Pigeons' Bay, the Dunes' Bay and the Sakalava Bay, with a picnic lunch on the spot, then transfer to Joffreville.", "3"],
-                    ["Joffreville · Amber Mountain", "Visit Amber Mountain National Park and its dense tropical forest. Trek in the park, picnic lunch and return to the hotel.", "4"],
-                    ["Joffreville – Red Tsingy – Ankarana", "Head to Ankarana, visiting the Red Tsingy, shaped by erosion.", "5"],
-                    ["Ankarana – Nosy Be", "Extraordinary sites and landscapes: the Tsingy Rary and the Bat Cave. Then transfer to Ankify, by boat to Nosy Be and by car to the hotel.", "6–7"],
-                    ["Nosy Be · Nosy Komba & Nosy Tanikely", "Full-day tour of two famous islands: Nosy Komba with its small lemur park, and Nosy Tanikely, a marine reserve with snorkeling.", "8"],
-                    ["Nosy Be · Mont Passot", "Discover the island: sacred tree, Hell-Ville market, Andilana beach and sunset at Mont Passot.", "9"],
-                    ["Nosy Be · Iranja", "Two islets linked by about 2 km of white sand at low tide, each a paradise to discover. An island of turtles.", "10"],
-                    ["Nosy Be – Antananarivo – Home", "Flight to Antananarivo, then a short city tour or the Digue handcraft market if time allows. Transfer to the airport at the end of the evening, assistance and flight home.", "11–12"]]
-                },
-                {
-                    k: 'West', t: 'The Famous West:<br>Tsiribihina, Baobabs<br>and Bemaraha Tsingy', n: ['14 days', '13 nights'], h: 25, s: 3, v: 'ccccccp',
-                    lead: "From Antananarivo to Morondava, discover the West of Madagascar: a barge on the Tsiribihina river, landscapes, a warm welcome from the locals, a waterfall, the endemic flora and fauna and the famous Tsingy de Bemaraha, a UNESCO World Heritage site. Then comes the magnificent Avenue of Baobabs at sunset and the Kirindy Reserve.",
-                    hl: ['Descent of the Tsiribihina river by barge', 'Landscapes with a variety of fauna and flora', 'The Tsingy de Bemaraha', 'The Avenue of Baobabs'],
-                    d: [["Antananarivo – Antsirabe", "Welcome and transfer to your hotel. The next day, road to Antsirabe, with visits along the way.", "1–2"],
-                    ["Antsirabe – Miandrivazo – Tsiribihina", "Drive to Miandrivazo, the starting point of the Tsiribihina river descent. Then two days to discover varied landscapes, meetings and encounters.", "3–5", "at the hotel, then camping"],
-                    ["Belo sur Tsiribihina – Tsanganjoly", "End of the navigation, transfer to Tsanganjoly and a night walk on the site. Then a day to discover, meet people and relax.", "6–7"],
-                    ["Tsanganjoly – Bekopaka · Big Tsingy", "Cross the Tsiribihina river by ferry and take the track to the village of Bekopaka. Then trek to discover the famous Big Tsingy.", "8–9"],
-                    ["Bekopaka · Manambolo & Small Tsingy", "After breakfast, discover caves by pirogue on the Manambolo river, then trek to the Small Tsingy.", "10"],
-                    ["Bekopaka – Kirindy – Morondava", "Drive back toward Morondava and take a night walk in the Kirindy Reserve to watch the fosa, the biggest carnivore. The next day, a walk in the reserve, photos at the Avenue of Baobabs, then on to Morondava.", "11–12"],
-                    ["Morondava – Antananarivo – Home", "Flight to Antananarivo, short city tour and sunset at a restaurant. Then the Digue handcraft market for souvenirs, and fly home.", "13–14"]]
-                }];
-            const F = [["587,041 km²", "4th largest island in the world"], ["27,000,000", "inhabitants"], ["18", "ethnic groups"], ["5,000 km", "of seaside"], ["108", "species of lemurs"], ["95", "species of chameleons, two thirds of the world's"], ["292", "bird species, 108 of them endemic"], ["7", "species of baobab, 6 of them endemic"], ["4,220", "tree species, 96% endemic"], ["1,000", "species of orchids"], ["13,260,000 ha", "of forest formations"], ["43", "protected areas covering 2,600,000 ha, around 3% of the country"]];
-            const $ = (s, r = document) => r.querySelector(s), pill = $('#pill'), bar = $('#bar'), MX = [20, 78, 26, 72, 18, 80, 30, 70, 22, 76, 24, 74, 28, 68], R = [], PS = [];
-            const VEH = `<g class=vh><circle class=vg r=20 /><g data-v=p transform="translate(-16 -16)"><path class=vf d="M30 16C30 14.8 29 14 27 14H20L12 5H8L13 14H7L4 11H2L4 16L2 21H4L7 18H13L8 27H12L20 18H27C29 18 30 17.2 30 16Z"/></g><g data-v=c transform="translate(-16 -12)"><rect class=vf x=2 y=6 width=28 height=12 rx=5 /><path fill="#fff" d="M19 8L23 9.5V14.5L19 16ZM7 9L10 9.5V14.5L7 15Z"/></g></g>`;
-            const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-            const chap = (c, i) => `<section class="ch c${i}" aria-labelledby=t${i}><header class=hero><div class=bg aria-hidden=true></div>${i ? '' : '<div class=logo>Go Travel</div>'}<div class=hc><h2 id=t${i}>${c.t}</h2><p>${c.n.map(x => `<b>${x}</b>`).join('')}</p></div>${i ? '' : '<div class=cue aria-hidden=true>Scroll ↓</div>'}</header><div class=wb><section class=w><p class=lead>${c.lead}</p><div class=hl-head><h3>Highlights</h3><span class=hl-count>0${c.hl.length} key experiences</span></div><ul class=hl>${c.hl.map((h, idx) => `<li class=hl-item><span class=hl-num aria-hidden=true>0${idx + 1}</span><p class=hl-txt>${h.includes('|') ? h.split('|')[1] : h}</p></li>`).join('')}</ul></section></div><div class=sec><div class=bgs aria-hidden=true></div><div class=day-head><div class=w><h3>Day by day</h3></div></div><div class=tl></div></div></section>`;
-            const mkHud = (el, c, N, TOT) => {
-                const h = document.createElement('div'), lab = i => c.d[i][2] || i + 1, q = s => h.querySelector(s);
-                h.className = 'hud h' + c.m; h.setAttribute('aria-hidden', 'true');
-                h.innerHTML = ['', '<span></span>' + c.d.map(() => '<u></u>').join(''), c.d.map((d, i) => `<u data-d="D${parseInt(lab(i))}"></u>`).join(''), '<svg viewBox="0 0 84 84"><circle class=g cx=42 cy=42 r=36 /><circle class=f cx=42 cy=42 r=36 /></svg><b></b><small></small>', '<span>Day</span><b></b><em></em><s></s>'][c.m];
-                el.appendChild(h);
-                const us = [...h.querySelectorAll('u')];
-                return (n, v) => {
-                    h.classList.toggle('v', v); if (!n) return;
-                    const l = lab(n - 1), pr = parseInt(String(l).split('–').pop()) / TOT;
-                    us.forEach((u, i) => { u.classList.toggle('on', i < n); u.classList.toggle('cur', i == n - 1) });
-                    if (c.m == 1) q('span').textContent = 'Day ' + l;
-                    if (c.m == 3) { q('.f').style.strokeDashoffset = 226 * (1 - pr); q('b').textContent = l; q('small').textContent = '/ ' + TOT }
-                    if (c.m == 4) { q('b').textContent = l; q('em').textContent = c.d[n - 1][0]; q('s').style.width = pr * 100 + '%' }
-                }
-            };
-            function build(el, c, ci) {
-                const tl = $('.tl', el), bgs = $('.bgs', el), hero = $('.hero', el), hb = $('.bg', el), N = c.d.length, TOT = parseInt(c.n[0]), M = c.m;
-                tl.innerHTML = (M ? '' : '<svg class=sv aria-hidden=true><path class=gh /><path class=pa /></svg><svg class="sv s2" aria-hidden=true>' + VEH + '</svg>') + c.d.map((d, i) => `<div class="day ${MX[i] < 50 ? 'l' : 'r'}" style="--mx:${MX[i]}%">${M ? '' : `<b class=mk aria-hidden=true>D${parseInt(d[2] || i + 1)}</b>`}<article class=cd><span class=dn>Day ${d[2] || i + 1}</span><h4>${d[0].replace(/ – /g, '\u00a0– ')}</h4><p>${d[1]}</p>${i < N - 1 ? `<small>Overnight ${d[3] || 'at hotel'}</small>` : ''}</article></div>`).join('');
-                bgs.innerHTML = c.d.map((d, i) => `<div class=bl style="--g:linear-gradient(135deg,hsl(${c.h + i * c.s} 50% 42%),hsl(${c.h + i * c.s + 30} 50% 28%))"></div>`).join('');
-                const bls = [...bgs.children], days = [...tl.querySelectorAll('.day')], hud = M ? mkHud(el, c, N, TOT) : 0, pa = $('.pa', tl), gh = $('.gh', tl), vh = $('.vh', tl), vs = M ? [] : [...vh.querySelectorAll('[data-v]')];
-                el._applyBgs = () => {
-                    (IMG[ci] || []).forEach((u, i) => {
-                        if (!u) return;
-                        const target = i ? bls[i - 1] : hb;
-                        if (target && !target._hasBg) {
-                            target._hasBg = true;
-                            target.style.backgroundImage = `url("${u}"),${getComputedStyle(target).backgroundImage}`;
-                        }
-                    });
-                };
-                if (ci === 0) {
-                    [0, 1, 2].forEach(i => {
-                        const u = IMG[0] && IMG[0][i];
-                        if (!u) return;
-                        const target = i ? bls[i - 1] : hb;
-                        if (target && !target._hasBg) {
-                            target._hasBg = true;
-                            target.style.backgroundImage = `url("${u}"),${getComputedStyle(target).backgroundImage}`;
-                        }
-                    });
-                }
-                let ys = [], nl = [], tot = 1, ang = 0, act = -1;
-                const lay = () => {
-                    if (M) return upd();
-                    const W = tl.clientWidth, H = tl.clientHeight;
-                    tl.querySelectorAll('svg').forEach(s => s.setAttribute('viewBox', `0 0 ${W} ${H}`));
-                    let a = [W / 2, 0], p = `M${a}`;
-                    const P = days.map(d => { const m = d.firstChild; return [d.offsetLeft + m.offsetLeft + m.offsetWidth / 2, d.offsetTop + m.offsetTop + m.offsetHeight / 2] });
-                    P.forEach(q => { const k = (q[1] - a[1]) * .55; p += `C${a[0]} ${a[1] + k} ${q[0]} ${q[1] - k} ${q[0]} ${q[1]}`; a = q });
-                    gh.setAttribute('d', p); pa.setAttribute('d', p);
-                    tot = pa.getTotalLength(); pa.style.strokeDasharray = tot;
-                    ys = []; for (let l = 0; l <= tot; l += 5)ys.push(pa.getPointAtLength(l).y);
-                    nl = P.map(q => { const j = ys.findIndex(y => y >= q[1] - 1); return j < 0 ? tot : j * 5 });
-                    upd()
-                };
-                const upd = () => {
-                    const r = tl.getBoundingClientRect(), ty = innerHeight * .6 - r.top; let L = 0;
-                    if (!M) {
-                        let i = ys.findIndex(v => v >= ty); if (i < 0) i = ys.length - 1;
-                        L = Math.min(i * 5, tot); const p = pa.getPointAtLength(L), q = pa.getPointAtLength(Math.min(L + 4, tot));
-                        if (q.x != p.x || q.y != p.y) ang = Math.atan2(q.y - p.y, q.x - p.x) * 57.3;
-                        pa.style.strokeDashoffset = tot - L;
-                        const s = nl.findIndex(n => n >= L - 1), k = s < 0 ? N - 1 : s;
-                        const vk = (c.v && c.v[k]) || 'c';
-                        vs.forEach(g => g.style.display = g.dataset.v == vk ? '' : 'none');
-                        vh.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${ang}) scale(1.6)`);
-                        vh.style.opacity = ty > 0 ? 1 : 0
-                    }
-                    let n = 0; days.forEach((d, j) => { const on = ty > 0 && (M ? ty >= d.offsetTop + 28 : L >= nl[j] - 6); d.classList.toggle('on', on); n += on });
-                    days.forEach((d, j) => d.classList.toggle('past', j < n - 1));
-                    const ai = Math.max(0, n - 1);
-                    if (ai != act) {
-                        const o = bls[act]; if (o) { o.style.transform = getComputedStyle(o).transform; o.classList.add('old'); setTimeout(() => { o.classList.remove('old'); o.style.transform = '' }, 1200) }
-                        act = ai; bls.forEach((b, j) => b.classList.toggle('act', j == ai));
-                        const right = days[ai].classList.contains('l');
-                        bgs.style.setProperty('--sl', right ? .1 : .8); bgs.style.setProperty('--sr', right ? .8 : .1)
-                    }
-                    if (hud) hud(n, n > 0 && r.bottom > innerHeight * .5);
-                    PS[ci] = !M && n && r.bottom > innerHeight * .5 ? `${c.k} · Day ${c.d[n - 1][2] || n} / ${TOT}` : '';
-                    if (!RM) hb.style.setProperty('--py', Math.max(0, Math.min(-hero.getBoundingClientRect().top, innerHeight)) * .25 + 'px')
-                };
-                R.push({ lay, upd }); lay()
-            }
-            $('#app').innerHTML = C.map(chap).join('');
-            const els = [...$('#app').children];
-            els.forEach((el, i) => build(el, C[i], i));
 
-            // Priority images preloading with elegant loading screen
-            const ldr = $('#loader'), ldrBar = $('#ldrBar');
-            const PRIORITY = (IMG[0] || []).slice(0, 3).filter(Boolean);
-            let pLoaded = 0;
-            const stepProgress = () => {
-                pLoaded++;
-                if (ldrBar) ldrBar.style.width = Math.min(95, Math.round((pLoaded / Math.max(1, PRIORITY.length)) * 90)) + '%';
-            };
-            const priorityPromises = PRIORITY.map(src => new Promise(res => {
-                const im = new Image();
-                im.onload = im.onerror = () => { stepProgress(); res(); };
-                im.src = src;
-            }));
+    <section class="circuit" id="betsileo" aria-labelledby="betsileo-t" style="--c:var(--betsileo);--on-c:var(--on-betsileo)">
+      <header class="chapter">
+        <img src="images/1-1-1080.webp" srcset="images/1-1-640.webp 640w, images/1-1-1080.webp 1080w, images/1-1-1800.webp 1800w" sizes="100vw" width="1800" height="1205" alt="Fianarantsoa, its churches and tiled roofs spread over the hills" loading="lazy" decoding="async">
+        <div class="sign">
+          <p class="sign-cap">10 days, 9 nights</p>
+          <h2 id="betsileo-t">Discovery of Betsileo Area</h2>
+        </div>
+      </header>
+      <div class="intro">
+        <div class="intro-text">
+          <p class="lead">Meet the Betsileo, one of Madagascar’s 18 ethnic groups and one of the few to keep their traditional civilization alive. Their highlands hold the country’s only tea plantation. Their woodworkers are known for artistic sculpture: the Zafimaniry, a Betsileo sub-group, still build in wood and decorate it by hand, a know-how UNESCO listed as intangible cultural heritage in 2002.</p>
+          <h3>Highlights</h3>
+          <ul class="hl">
+            <li>The highlands and their villages</li>
+            <li>Meeting the Betsileo</li>
+            <li>Down the Matsiatra river by pirogue</li>
+            <li>The only tea plantation in Madagascar</li>
+            <li>Hiking in Isalo National Park</li>
+          </ul>
+        </div>
+        <figure class="map">
+          <svg viewBox="70.9 335 186.4 233" style="--u:0.424px" role="img" aria-label="Map of the Betsileo circuit: Antananarivo, Antsirabe, Ambositra, Fianarantsoa, Ambalavao, Ranohira"><use href="#island" class="land"/><path class="case" d="M214.2,360.5C210.8 367.4 192.5 396.9 190.5,408.5C188.6 420.1 200 430.2 200.4,441.5C200.9 452.8 195.5 478.2 193.4,487.5C191.3 496.8 190.8 500.8 185.8,506.5C180.8 512.2 168.6 522.4 158.4,527.5C148.1 532.6 120.3 540.4 113.9,542.5"/><path class="m-c" d="M214.2,360.5C210.8 367.4 192.5 396.9 190.5,408.5C188.6 420.1 200 430.2 200.4,441.5C200.9 452.8 195.5 478.2 193.4,487.5C191.3 496.8 190.8 500.8 185.8,506.5C180.8 512.2 168.6 522.4 158.4,527.5C148.1 532.6 120.3 540.4 113.9,542.5"/><circle cx="214.2" cy="360.5" r="2.1"/><text x="208.7" y="362.5" text-anchor="end">Antananarivo</text><circle cx="190.5" cy="408.5" r="2.1"/><text x="185.1" y="410.5" text-anchor="end">Antsirabe</text><circle cx="200.4" cy="441.5" r="2.1"/><text x="205.9" y="443.5" text-anchor="start">Ambositra</text><circle cx="193.4" cy="487.5" r="2.1"/><text x="198.8" y="489.5" text-anchor="start">Fianarantsoa</text><circle cx="185.8" cy="506.5" r="2.1"/><text x="191.2" y="511.2" text-anchor="start">Ambalavao</text><circle cx="113.9" cy="542.5" r="2.1"/><text x="112.6" y="554" text-anchor="middle">Ranohira</text></svg>
+          <figcaption><ul class="key"><li class="k-c"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="case" d="M2 4H38"/><path class="m-c" d="M2 4H38"/></svg>Road</li></ul></figcaption>
+        </figure>
+      </div>
+      <h3 class="days-title">Day by day</h3>
+      <ol class="road" data-v="pccccccc">
+        <li class="stop">
+          <figure><img src="images/1-2-1080.webp" srcset="images/1-2-640.webp 640w, images/1-2-1080.webp 1080w, images/1-2-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1201" alt="Rickshaws in front of the old station in Antsirabe" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>1–2</p>
+          <div class="stop-text">
+            <h4>Antananarivo – Antsirabe – Ambositra</h4>
+            <p>Welcome and transfer to the hotel. The next day, drive along the national road N°7, stop at Antsirabe, then continue to Ambositra.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/1-3-1080.webp" srcset="images/1-3-640.webp 640w, images/1-3-1080.webp 1080w, images/1-3-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1350" alt="Terraced valley and Zafimaniry village in the mountains" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>3</p>
+          <div class="stop-text">
+            <h4>Ambositra</h4>
+            <p>Transfer to the village of Ifasina, then trek to the first Zafimaniry village. Back in Ambositra in the afternoon.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/1-4-1080.webp" srcset="images/1-4-640.webp 640w, images/1-4-1080.webp 1080w, images/1-4-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1200" alt="Hands holding carved wooden discs at a craft workshop" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>4</p>
+          <div class="stop-text">
+            <h4>Ambositra – Fianarantsoa</h4>
+            <p>A short visit to Ambositra’s handcraft market before continuing to Fianarantsoa.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/1-5-1080.webp" srcset="images/1-5-640.webp 640w, images/1-5-1080.webp 1080w, images/1-5-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1012" alt="A man paddling a dugout pirogue on the river" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>5</p>
+          <div class="stop-text">
+            <h4>Fianarantsoa – Matsiatra River</h4>
+            <p>Float down the Matsiatra in a traditional pirogue past typical Betsileo villages, then visit Sahambavy, the only tea plantation in Madagascar.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/1-6-1080.webp" srcset="images/1-6-640.webp 640w, images/1-6-1080.webp 1080w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1080" height="720" alt="Sheets of Antemoro paper inlaid with fresh flowers" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>6</p>
+          <div class="stop-text">
+            <h4>Fianarantsoa – Ranohira</h4>
+            <p>Drive to Ambalavao for the mythical Antemoro paper and Malagasy embroidery, and the Anja community reserve, a lemur park.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/1-7-1080.webp" srcset="images/1-7-640.webp 640w, images/1-7-1080.webp 1080w, images/1-7-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1205" alt="Sandstone peaks of Isalo National Park" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>7</p>
+          <div class="stop-text">
+            <h4>Ranohira, Isalo National Park</h4>
+            <p>Discover Isalo National Park: bush, natural swimming pool and canyon.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/1-8-1080.webp" srcset="images/1-8-640.webp 640w, images/1-8-1080.webp 1080w, images/1-8-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1013" alt="The RN7 running straight towards the granite peaks of the highlands" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>8–9</p>
+          <div class="stop-text">
+            <h4>Ranohira – Antsirabe – Antananarivo</h4>
+            <p>Early departure back to the highlands, passing Ambalavao and Fianarantsoa again, with a night in Antsirabe. Then continue to Antananarivo and enjoy a sundowner at a restaurant.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/1-9-1080.webp" srcset="images/1-9-640.webp 640w, images/1-9-1080.webp 1080w, images/1-9-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1013" alt="Sunset over the rooftops of Antananarivo" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>10</p>
+          <div class="stop-text">
+            <h4>Antananarivo</h4>
+            <p>According to your flight schedule, transfer to the airport and assistance.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="ask"><a class="btn" href="#plan" data-circuit="Betsileo">Plan the Betsileo circuit</a></p>
+    </section>
 
-            const minWait = new Promise(r => setTimeout(r, 850));
-            const maxWait = new Promise(r => setTimeout(r, 2600));
+    <section class="circuit" id="east" aria-labelledby="east-t" style="--c:var(--east);--on-c:var(--on-east)">
+      <header class="chapter">
+        <img src="images/2-1-1080.webp" srcset="images/2-1-640.webp 640w, images/2-1-1080.webp 1080w, images/2-1-1800.webp 1800w" sizes="100vw" width="1800" height="1198" alt="Beach and surf on the east coast" loading="lazy" decoding="async">
+        <div class="sign">
+          <p class="sign-cap">13 days, 12 nights</p>
+          <h2 id="east-t">Luxuriant East of Madagascar</h2>
+        </div>
+      </header>
+      <div class="intro">
+        <div class="intro-text">
+          <p class="lead">Here nature is protected, with a rich endemic fauna and sumptuous landscapes. Let yourself be guided by the beauty of Andasibe-Mantadia National Park, then by the calm of Akanin’ny Nofy, the “nest of dreams”. The boat trip along the Pangalanes Canal and the beaches of Sainte Marie will amaze you.</p>
+          <h3>Highlights</h3>
+          <ul class="hl">
+            <li>Rainforest fauna and flora</li>
+            <li>The indri, the biggest of the lemurs</li>
+            <li>A cruise on the Pangalanes Canal</li>
+            <li>Rest on the beaches of Sainte Marie</li>
+            <li>Whales, from July to October</li>
+          </ul>
+        </div>
+        <figure class="map">
+          <svg viewBox="184.2 206.5 170 212.5" style="--u:0.386px" role="img" aria-label="Map of the East circuit: Antananarivo, Andasibe, Manambato, Akanin’ny Nofy, Tamatave, Sainte Marie"><use href="#island" class="land"/><path class="case" d="M214.2,360.5C220.2 360.6 245.6 362.6 256.2,361.5C266.8 360.4 283.8 353.8 288.4,352.5"/><path class="m-c" d="M214.2,360.5C220.2 360.6 245.6 362.6 256.2,361.5C266.8 360.4 283.8 353.8 288.4,352.5"/><path class="m-b" d="M288.4,352.5C289.5 350.7 294.4 344.3 296.4,340C298.4 335.7 301.7 325 302.6,322.5"/><path class="m-p" d="M302.6,322.5Q322.8 296.7 324.3,264"/><path class="m-p" d="M324.3,264Q253.8 294.6 214.2,360.5"/><circle cx="214.2" cy="360.5" r="1.9"/><text x="212.9" y="370.4" text-anchor="middle">Antananarivo</text><circle cx="256.2" cy="361.5" r="1.9"/><text x="256.2" y="371.4" text-anchor="middle">Andasibe</text><circle cx="288.4" cy="352.5" r="1.9"/><text x="291.5" y="361.8" text-anchor="start">Manambato</text><circle cx="296.4" cy="340" r="1.9"/><text x="301.4" y="343.7" text-anchor="start">Akanin’ny Nofy</text><circle cx="302.6" cy="322.5" r="1.9"/><text x="307.5" y="325" text-anchor="start">Tamatave</text><circle cx="324.3" cy="264" r="1.9"/><text x="318.7" y="265.2" text-anchor="end">Sainte Marie</text></svg>
+          <figcaption><ul class="key"><li class="k-c"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="case" d="M2 4H38"/><path class="m-c" d="M2 4H38"/></svg>Road</li><li class="k-b"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="m-b" d="M2 4H38"/></svg>Boat</li><li class="k-p"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="m-p" d="M2 4H38"/></svg>Flight</li></ul></figcaption>
+        </figure>
+      </div>
+      <h3 class="days-title">Day by day</h3>
+      <ol class="road" data-v="ccbbpcp">
+        <li class="stop">
+          <figure><img src="images/2-2-1080.webp" srcset="images/2-2-640.webp 640w, images/2-2-1080.webp 1080w, images/2-2-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1195" alt="Black-and-white ruffed lemur on a branch" loading="lazy" decoding="async" style="object-position:60% 40%"></figure>
+          <p class="borne"><span>Days</span>1–2</p>
+          <div class="stop-text">
+            <h4>Antananarivo – Andasibe</h4>
+            <p>Arrival and welcome at the hotel, then drive to Andasibe.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/2-3-1080.webp" srcset="images/2-3-640.webp 640w, images/2-3-1080.webp 1080w, images/2-3-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1286" alt="A green and red chameleon on a branch" loading="lazy" decoding="async" style="object-position:40% 60%"></figure>
+          <p class="borne"><span>Day</span>3</p>
+          <div class="stop-text">
+            <h4>Andasibe</h4>
+            <p>Morning in Andasibe National Park, afternoon at the Vakona private reserve.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/2-4-1080.webp" srcset="images/2-4-640.webp 640w, images/2-4-1080.webp 1080w, images/2-4-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1170" alt="A wide river winding through the forest of the east" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>4–5</p>
+          <div class="stop-text">
+            <h4>Andasibe – Manambato – Ampasindava</h4>
+            <p>Drive to Manambato, then cruise on the Pangalanes Canal: one hour of navigation, lunch aboard the Reine Tina and afternoon swimming. Dinner and night on board in the cabins.</p>
+            <p class="night">Overnight at the hotel, then on board</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/2-5-1080.webp" srcset="images/2-5-640.webp 640w, images/2-5-1080.webp 1080w, images/2-5-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1201" alt="Village of wooden and palm houses on the Pangalanes" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>6–7</p>
+          <div class="stop-text">
+            <h4>Ampasindava – Akanin’ny Nofy – Ambavarano</h4>
+            <p>Visit the park, the village of Andranokoditra and the Vohibola forest. Then the mini workshop, school and clinic of Ambavarano, ending at the sacred place, with lunch and swimming.</p>
+            <p class="night">Overnight on board</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/2-6-1080.webp" srcset="images/2-6-640.webp 640w, images/2-6-1080.webp 1080w, images/2-6-1200.webp 1200w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1200" height="900" alt="Tamatave and its long beach from the air" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>8–9</p>
+          <div class="stop-text">
+            <h4>Ambavarano – Tamatave – Sainte Marie</h4>
+            <p>Breakfast, then Tamatave and a city tour of this economic hub. The next day, flight to Sainte Marie.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/2-7-1080.webp" srcset="images/2-7-640.webp 640w, images/2-7-1080.webp 1080w, images/2-7-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1198" alt="Turquoise lagoon of Sainte Marie from the air" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>10–11</p>
+          <div class="stop-text">
+            <h4>Sainte Marie</h4>
+            <p>Relax time, with the possibility of doing activities.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/2-8-1080.webp" srcset="images/2-8-640.webp 640w, images/2-8-1080.webp 1080w, images/2-8-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1013" alt="Inlaid wooden chess boards and boxes at the handcraft market" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>12–13</p>
+          <div class="stop-text">
+            <h4>Sainte Marie – Antananarivo – Home</h4>
+            <p>Flight to Antananarivo, then a city tour or the handcraft market if time allows. Transfer to the airport and flight back home.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="ask"><a class="btn" href="#plan" data-circuit="East">Plan the East circuit</a></p>
+    </section>
 
-            Promise.race([
-                Promise.all([...priorityPromises, minWait]),
-                maxWait
-            ]).then(() => {
-                if (ldrBar) ldrBar.style.width = '100%';
-                setTimeout(() => {
-                    if (ldr) ldr.classList.add('done');
-                    if (els[0] && els[0]._applyBgs) els[0]._applyBgs();
-                    
-                    if ('IntersectionObserver' in window) {
-                        const obs = new IntersectionObserver((entries) => {
-                            entries.forEach(entry => {
-                                if (entry.isIntersecting) {
-                                    const target = entry.target;
-                                    if (target._applyBgs) target._applyBgs();
-                                    obs.unobserve(target);
-                                }
-                            });
-                        }, { rootMargin: '1000px 0px' });
-                        els.slice(1).forEach(el => obs.observe(el));
-                    }
-                    
-                    let nextIdx = 1;
-                    const idleLoad = () => {
-                        if (nextIdx >= els.length) return;
-                        const el = els[nextIdx++];
-                        if (el && el._applyBgs) el._applyBgs();
-                        setTimeout(idleLoad, 450);
-                    };
-                    setTimeout(idleLoad, 600);
-                }, 220);
-            });
-            const RWS = [];
-            els.forEach((el, i) => {
-                if (!i) return; const rw = document.createElement('div'), hero = $('.hero', el); rw.className = 'rw';
-                rw.innerHTML = `<div class=stg aria-hidden=true><div class=bi><p class=bn>0${i + 1}</p><div class=bj>${C.map((_, j) => `<i class="${j < i ? 'd' : j == i ? 'n' : ''}"></i>`).join('')}</div><p class=bk>Next destination · part ${i + 1} of ${C.length}</p></div></div>`;
-                el.insertBefore(rw, hero); rw.appendChild(hero); RWS.push({ rw, hero, bn: $('.bn', rw) })
-            });
-            $('#fg').innerHTML = F.map((f, i) => `<div style="--k:${['#d9442a', '#0aa89e', '#e8761e', '#e0457b', '#f0a20a'][i % 5]}"><span class="fg-idx">${String(i + 1).padStart(2, '0')}</span><b>${f[0]}</b><p>${f[1]}</p></div>`).join('');
-            let t = 0;
-            const frame = () => {
-                t = 0; R.forEach(r => r.upd());
-                RWS.forEach(({ rw, hero, bn }) => {
-                    const t = Math.min(1, Math.max(0, -rw.getBoundingClientRect().top / Math.max(1, rw.offsetHeight - innerHeight)));
-                    if (RM) { hero.classList.add('in'); return }
-                    const hb = hero.getBoundingClientRect(), nb = bn.getBoundingClientRect(), cy = nb.top + nb.height / 2 - hb.top, cx = hb.width / 2,
-                        R = Math.hypot(Math.max(cx, hb.width - cx), Math.max(cy, hb.height - cy)) + 24, p = Math.min(1, Math.max(0, (t - .1) / .5)), e = p * p * (3 - 2 * p);
-                    hero.style.clipPath = p >= 1 ? 'none' : `circle(${(e * R).toFixed(1)}px at 50% ${cy.toFixed(1)}px)`;
-                    hero.style.setProperty('--fd', Math.min(1, Math.max(0, (t - .7) / .3)));
-                    if (t > .42) hero.classList.add('in')
-                });
-                const s = PS.find(x => x); pill.textContent = s || ''; pill.classList.toggle('v', !!s);
-                bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`;
-                document.querySelectorAll('.c0 .hero:not(.in),.fg div:not(.in),.stg:not(.in)').forEach(e => { if (e.getBoundingClientRect().top < innerHeight * (e.classList.contains('stg') ? 0.7 : 0.85)) e.classList.add('in') })
-            };
-            const all = () => R.forEach(r => r.lay());
-            addEventListener('scroll', () => t || (t = requestAnimationFrame(frame)), { passive: true });
-            addEventListener('resize', all); addEventListener('load', all);
-            document.fonts && document.fonts.ready.then(all); frame();
-        })()</script>
+    <section class="circuit" id="makay" aria-labelledby="makay-t" style="--c:var(--makay);--on-c:var(--on-makay)">
+      <header class="chapter">
+        <img src="images/3-1-1080.webp" srcset="images/3-1-640.webp 640w, images/3-1-1080.webp 1080w, images/3-1-1536.webp 1536w" sizes="100vw" width="1536" height="1064" alt="Rocky canyons of the Makay Massif" loading="lazy" decoding="async">
+        <div class="sign">
+          <p class="sign-cap">14 days, 13 nights</p>
+          <h2 id="makay-t">Exploring the Makay Massif</h2>
+        </div>
+      </header>
+      <div class="intro">
+        <div class="intro-text">
+          <p class="lead">The Makay is a massif of eroded, ruin-like rock dating from the Jurassic era, in the centre-west of Madagascar. It covers 150 × 50 km, separated from Isalo by the Mangoky river, between the Beroroha region to the south-east and the Mandabe region to the north-west.</p>
+          <h3>Highlights</h3>
+          <ul class="hl">
+            <li>Four days of trekking inside the Makay Massif</li>
+            <li>Canyons, cave paintings and high viewpoints</li>
+            <li>A professional team from the region</li>
+            <li>Safety throughout the trek</li>
+            <li>Selected hotels along the RN7</li>
+          </ul>
+          <p class="season">This circuit runs from June to September only.</p>
+        </div>
+        <figure class="map">
+          <svg viewBox="65.2 335 186.4 233" style="--u:0.424px" role="img" aria-label="Map of the Makay circuit: Antananarivo, Antsirabe, Ambositra, Fianarantsoa, Ambalavao, Ranohira, Beroroha, Makay"><use href="#island" class="land"/><path class="case" d="M214.2,360.5C210.8 367.4 192.5 396.9 190.5,408.5C188.6 420.1 200 430.2 200.4,441.5C200.9 452.8 195.5 478.2 193.4,487.5C191.3 496.8 190.8 500.8 185.8,506.5C180.8 512.2 168.6 522.4 158.4,527.5C148.1 532.6 121.9 546.6 113.9,542.5C106 538.4 104.2 505.2 102.6,499"/><path class="m-c" d="M214.2,360.5C210.8 367.4 192.5 396.9 190.5,408.5C188.6 420.1 200 430.2 200.4,441.5C200.9 452.8 195.5 478.2 193.4,487.5C191.3 496.8 190.8 500.8 185.8,506.5C180.8 512.2 168.6 522.4 158.4,527.5C148.1 532.6 121.9 546.6 113.9,542.5C106 538.4 104.2 505.2 102.6,499"/><path class="m-w" d="M102.6,499C103.1 495.2 105.8 476.3 106.4,472.5"/><circle cx="214.2" cy="360.5" r="2.1"/><text x="208.7" y="362.5" text-anchor="end">Antananarivo</text><circle cx="190.5" cy="408.5" r="2.1"/><text x="185.1" y="410.5" text-anchor="end">Antsirabe</text><circle cx="200.4" cy="441.5" r="2.1"/><text x="205.9" y="443.5" text-anchor="start">Ambositra</text><circle cx="193.4" cy="487.5" r="2.1"/><text x="198.8" y="489.5" text-anchor="start">Fianarantsoa</text><circle cx="185.8" cy="506.5" r="2.1"/><text x="191.2" y="511.2" text-anchor="start">Ambalavao</text><circle cx="113.9" cy="542.5" r="2.1"/><text x="112.6" y="554" text-anchor="middle">Ranohira</text><circle cx="102.6" cy="499" r="2.1"/><text x="97.2" y="502.4" text-anchor="end">Beroroha</text><circle cx="106.4" cy="472.5" r="2.1"/><text x="105" y="465.7" text-anchor="middle">Makay</text></svg>
+          <figcaption><ul class="key"><li class="k-c"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="case" d="M2 4H38"/><path class="m-c" d="M2 4H38"/></svg>Road</li><li class="k-w"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="m-w" d="M2 4H38"/></svg>On foot</li></ul></figcaption>
+        </figure>
+      </div>
+      <h3 class="days-title">Day by day</h3>
+      <ol class="road" data-v="cccwwccc">
+        <li class="stop">
+          <figure><img src="images/3-2-1080.webp" srcset="images/3-2-640.webp 640w, images/3-2-1080.webp 1080w, images/3-2-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1200" alt="Red-brick village among the terraces of the highlands" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>1–2</p>
+          <div class="stop-text">
+            <h4>Antananarivo – Ambositra</h4>
+            <p>Arrival, welcome and transfer to the hotel. The next day, take the RN7, pass Antsirabe and continue to Ambositra.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/3-3-1080.webp" srcset="images/3-3-640.webp 640w, images/3-3-1080.webp 1080w, images/3-3-1630.webp 1630w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1630" height="1080" alt="Wide sandy riverbed between sandstone cliffs" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>3–4</p>
+          <div class="stop-text">
+            <h4>Ambositra – Ambalavao – Ranohira</h4>
+            <p>Continue south, passing Ambalavao, the gate of the South. Visit the Anja reserve, continue to Ranohira and meet the team who will take you through the Makay massif.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/3-4-1080.webp" srcset="images/3-4-640.webp 640w, images/3-4-1080.webp 1080w, images/3-4-1345.webp 1345w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1345" height="900" alt="Baobabs reflected in a pond" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>5</p>
+          <div class="stop-text">
+            <h4>Ranohira – Beroroha – Beronono</h4>
+            <p>Early start after the briefing: about 6 hours of track. Cross the Mangoky river by motorized ferry to Beroroha, then 65 km of track to the village of Beronono.</p>
+            <p class="night">Overnight at the Makay river bivouac</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/3-5-1080.webp" srcset="images/3-5-640.webp 640w, images/3-5-1080.webp 1080w, images/3-5-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="870" alt="Ancient paintings on a rock wall" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>6–7</p>
+          <div class="stop-text">
+            <h4>Beronono – Morafeno – Nosilahy</h4>
+            <p>Four days of immersion in a real sanctuary for flora and fauna. Visit the Mahatiny cave paintings and head for the summit, then discover the narrow canyon of Ambanitelo, the ridge and the plateau, with views of the Nosilahy lakes.</p>
+            <p class="night">Overnight at the bivouac</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/3-6-1080.webp" srcset="images/3-6-640.webp 640w, images/3-6-1080.webp 1080w, images/3-6-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1200" alt="Hiker in a narrow canyon" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>8–9</p>
+          <div class="stop-text">
+            <h4>Nosilahy – Sariaka – Beronono</h4>
+            <p>A full day in the canyons: the Nosilahy gorges, the Behetaheta forest and the second Sakamanitra canyon. Then visit lake Sariaka and trek to the summit for a view of both lakes, before returning to Beronono.</p>
+            <p class="night">Overnight under tent</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/3-7-1080.webp" srcset="images/3-7-640.webp 640w, images/3-7-1080.webp 1080w, images/3-7-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1011" alt="Viewpoint over Fianarantsoa" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>10–11</p>
+          <div class="stop-text">
+            <h4>Beronono – Ranohira – Fianarantsoa</h4>
+            <p>Back to civilization: you leave the Makay and its adventure. After a night of rest, road to the highlands.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/3-8-1080.webp" srcset="images/3-8-640.webp 640w, images/3-8-1080.webp 1080w, images/3-8-1200.webp 1200w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1200" height="800" alt="Sunset over Lake Anosy in Antananarivo" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>12–13</p>
+          <div class="stop-text">
+            <h4>Fianarantsoa – Antsirabe – Antananarivo</h4>
+            <p>Short city tour of Fianarantsoa and on to Antsirabe. Then a city tour by rickshaw and Antananarivo with a sunset at a restaurant.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/3-9-1080.webp" srcset="images/3-9-640.webp 640w, images/3-9-1080.webp 1080w, images/3-9-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1013" alt="Wood carvings at the Digue market" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>14</p>
+          <div class="stop-text">
+            <h4>Antananarivo</h4>
+            <p>Half-day city tour with a historian guide and the Digue handcraft market, then transfer to the airport.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="ask"><a class="btn" href="#plan" data-circuit="Makay">Plan the Makay circuit</a></p>
+    </section>
+
+    <section class="circuit" id="north" aria-labelledby="north-t" style="--c:var(--north);--on-c:var(--on-north)">
+      <header class="chapter">
+        <img src="images/4-1-1080.webp" srcset="images/4-1-640.webp 640w, images/4-1-1080.webp 1080w, images/4-1-1442.webp 1442w" sizes="100vw" width="1442" height="960" alt="Bay of Nosy Be framed by palm trees" loading="lazy" decoding="async">
+        <div class="sign">
+          <p class="sign-cap">12 days, 11 nights</p>
+          <h2 id="north-t">Discovery of the North of Madagascar</h2>
+        </div>
+      </header>
+      <div class="intro">
+        <div class="intro-text">
+          <p class="lead">The North brings together every kind of site: the rainforest of Amber Mountain National Park, tsingy like those of the West, and the island of Nosy Be, where you can relax and enjoy many activities.</p>
+          <h3>Highlights</h3>
+          <ul class="hl">
+            <li>Fauna and flora of the national parks</li>
+            <li>The exceptional Red Tsingy</li>
+            <li>The grey tsingy of Ankarana</li>
+            <li>Islands and beaches around Nosy Be</li>
+          </ul>
+        </div>
+        <figure class="map">
+          <svg viewBox="89.1 -17.4 339.5 424.3" style="--u:0.771px" role="img" aria-label="Map of the North circuit: Antananarivo, Diego-Suarez, Joffreville, Red Tsingy, Ankarana, Nosy Be, Iranja"><use href="#island" class="land"/><path class="m-p" d="M214.2,360.5Q308.8 208.1 297.4,29"/><path class="case" d="M297.4,29C296.4 30.9 289.4 39.4 290.3,42.5C291.2 45.6 303.6 48.1 303.5,51C303.4 53.9 296.6 56.6 289.8,62.5C283 68.4 261 87.8 256.2,92"/><path class="m-c" d="M297.4,29C296.4 30.9 289.4 39.4 290.3,42.5C291.2 45.6 303.6 48.1 303.5,51C303.4 53.9 296.6 56.6 289.8,62.5C283 68.4 261 87.8 256.2,92"/><path class="m-b" d="M256.2,92C255.1 90.6 252.3 82.1 248.2,82.5C244.1 82.9 230.8 93.2 227.9,95"/><path class="m-p" d="M248.2,82.5Q186.7 216.1 214.2,360.5"/><circle cx="214.2" cy="360.5" r="3.9"/><text x="211.7" y="381.5" text-anchor="middle">Antananarivo</text><circle cx="297.4" cy="29" r="3.9"/><text x="287.5" y="27.8" text-anchor="end">Diego-Suarez</text><circle cx="290.3" cy="42.5" r="3.9"/><text x="280.4" y="46.2" text-anchor="end">Joffreville</text><circle cx="303.5" cy="51" r="3.9"/><text x="313.4" y="54.7" text-anchor="start">Red Tsingy</text><circle cx="289.8" cy="62.5" r="3.9"/><text x="298.4" y="76.1" text-anchor="start">Ankarana</text><circle cx="248.2" cy="82.5" r="3.9"/><text x="243.3" y="71.4" text-anchor="middle">Nosy Be</text><circle cx="227.9" cy="95" r="3.9"/><text x="225.4" y="114.8" text-anchor="middle">Iranja</text></svg>
+          <figcaption><ul class="key"><li class="k-p"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="m-p" d="M2 4H38"/></svg>Flight</li><li class="k-c"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="case" d="M2 4H38"/><path class="m-c" d="M2 4H38"/></svg>Road</li><li class="k-b"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="m-b" d="M2 4H38"/></svg>Boat</li></ul></figcaption>
+        </figure>
+      </div>
+      <h3 class="days-title">Day by day</h3>
+      <ol class="road" data-v="pcccbbcbp">
+        <li class="stop">
+          <figure><img src="images/4-2-1080.webp" srcset="images/4-2-640.webp 640w, images/4-2-1080.webp 1080w, images/4-2-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1200" alt="Dhow under sail on a turquoise lagoon" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>1–2</p>
+          <div class="stop-text">
+            <h4>Home – Antananarivo – Diego-Suarez</h4>
+            <p>Arrival at Ivato Airport, welcome and transfer to the hotel. The next day, flight to Diego-Suarez (Antsiranana), a cosmopolitan city with a striking diversity of population.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/4-3-1080.webp" srcset="images/4-3-640.webp 640w, images/4-3-1080.webp 1080w, images/4-3-1333.webp 1333w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1333" height="1012" alt="The three bays near Diego-Suarez: Sakalava, Dunes and Pigeons" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>3</p>
+          <div class="stop-text">
+            <h4>Diego-Suarez – Three Bays – Joffreville</h4>
+            <p>Discover the Pigeons’ Bay, the Dunes’ Bay and the Sakalava Bay, with a picnic lunch on the spot, then transfer to Joffreville.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/4-4-1080.webp" srcset="images/4-4-640.webp 640w, images/4-4-1080.webp 1080w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1080" height="1080" alt="Crater lake in the forest of Amber Mountain" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>4</p>
+          <div class="stop-text">
+            <h4>Joffreville, Amber Mountain</h4>
+            <p>Visit Amber Mountain National Park and its dense tropical forest. Trek in the park, picnic lunch and return to the hotel.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/4-5-1080.webp" srcset="images/4-5-640.webp 640w, images/4-5-1080.webp 1080w, images/4-5-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1350" alt="The Red Tsingy, needles of eroded laterite" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>5</p>
+          <div class="stop-text">
+            <h4>Joffreville – Red Tsingy – Ankarana</h4>
+            <p>Head to Ankarana, visiting the Red Tsingy, shaped by erosion.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/4-6-1080.webp" srcset="images/4-6-640.webp 640w, images/4-6-1080.webp 1080w, images/4-6-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1195" alt="Grey limestone tsingy of Ankarana" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>6–7</p>
+          <div class="stop-text">
+            <h4>Ankarana – Nosy Be</h4>
+            <p>Extraordinary sites and landscapes: the Tsingy Rary and the Bat Cave. Then transfer to Ankify, by boat to Nosy Be and by car to the hotel.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/4-7-1080.webp" srcset="images/4-7-640.webp 640w, images/4-7-1080.webp 1080w, images/4-7-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1013" alt="Nosy Tanikely and its reef from the air" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>8</p>
+          <div class="stop-text">
+            <h4>Nosy Be, Nosy Komba &amp; Nosy Tanikely</h4>
+            <p>Full-day tour of two famous islands: Nosy Komba with its small lemur park, and Nosy Tanikely, a marine reserve with snorkelling.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/4-8-1080.webp" srcset="images/4-8-640.webp 640w, images/4-8-1080.webp 1080w, images/4-8-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1013" alt="Lodge among the green hills of Nosy Be" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>9</p>
+          <div class="stop-text">
+            <h4>Nosy Be, Mont Passot</h4>
+            <p>Discover the island: sacred tree, Hell-Ville market, Andilana beach and sunset at Mont Passot.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/4-9-1080.webp" srcset="images/4-9-640.webp 640w, images/4-9-1080.webp 1080w, images/4-9-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1013" alt="The sandbank linking the two islets of Iranja" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>10</p>
+          <div class="stop-text">
+            <h4>Nosy Be, Iranja</h4>
+            <p>Two islets linked by about 2 km of white sand at low tide, each a paradise to discover. An island of turtles.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/4-10-1080.webp" srcset="images/4-10-640.webp 640w, images/4-10-1080.webp 1080w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1080" height="1080" alt="Colourful woven bags at the market" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>11–12</p>
+          <div class="stop-text">
+            <h4>Nosy Be – Antananarivo – Home</h4>
+            <p>Flight to Antananarivo, then a short city tour or the Digue handcraft market if time allows. Transfer to the airport at the end of the evening, assistance and flight home.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="ask"><a class="btn" href="#plan" data-circuit="North">Plan the North circuit</a></p>
+    </section>
+
+    <section class="circuit" id="west" aria-labelledby="west-t" style="--c:var(--west);--on-c:var(--on-west)">
+      <header class="chapter">
+        <img src="images/5-1-1080.webp" srcset="images/5-1-640.webp 640w, images/5-1-1080.webp 1080w, images/5-1-1800.webp 1800w" sizes="100vw" width="1800" height="1350" alt="The Avenue of the Baobabs" loading="lazy" decoding="async">
+        <div class="sign">
+          <p class="sign-cap">14 days, 13 nights</p>
+          <h2 id="west-t">The Famous West: Tsiribihina, Baobabs and Bemaraha Tsingy</h2>
+        </div>
+      </header>
+      <div class="intro">
+        <div class="intro-text">
+          <p class="lead">From Antananarivo to Morondava, discover the West of Madagascar: a barge on the Tsiribihina river, a waterfall, a warm welcome from local people, endemic flora and fauna, and the famous Tsingy de Bemaraha, a UNESCO World Heritage site. Then come the magnificent Avenue of the Baobabs at sunset and the Kirindy Reserve.</p>
+          <h3>Highlights</h3>
+          <ul class="hl">
+            <li>Down the Tsiribihina river by barge</li>
+            <li>Landscapes full of wildlife</li>
+            <li>The Tsingy de Bemaraha</li>
+            <li>The Avenue of the Baobabs</li>
+          </ul>
+        </div>
+        <figure class="map">
+          <svg viewBox="23.3 251.6 229.1 286.3" style="--u:0.521px" role="img" aria-label="Map of the West circuit: Antananarivo, Antsirabe, Miandrivazo, Belo, Bekopaka, Kirindy, Morondava"><use href="#island" class="land"/><path class="case" d="M214.2,360.5C210.8 367.4 204.4 404.1 190.5,408.5C176.6 412.9 127.3 393.5 116.8,391"/><path class="m-c" d="M214.2,360.5C210.8 367.4 204.4 404.1 190.5,408.5C176.6 412.9 127.3 393.5 116.8,391"/><path class="m-b" d="M116.8,391C116 392.6 114.6 401.9 111.1,402.5C107.6 403.1 97.6 395.4 92.2,395C86.8 394.6 76 399.3 73.3,400"/><path class="case" d="M73.3,400C75 396 83.8 376 85.6,372"/><path class="m-c" d="M73.3,400C75 396 83.8 376 85.6,372"/><path class="case" d="M85.6,372C83.8 376 74.6 393.4 73.3,400C72 406.6 78.3 414.4 76.6,418.5C74.9 422.6 63.6 427.5 61.5,429"/><path class="m-c" d="M85.6,372C83.8 376 74.6 393.4 73.3,400C72 406.6 78.3 414.4 76.6,418.5C74.9 422.6 63.6 427.5 61.5,429"/><path class="m-p" d="M61.5,429Q148.8 419.2 214.2,360.5"/><circle cx="214.2" cy="360.5" r="2.6"/><text x="212.5" y="352.2" text-anchor="middle">Antananarivo</text><circle cx="190.5" cy="408.5" r="2.6"/><text x="188.9" y="422.7" text-anchor="middle">Antsirabe</text><circle cx="116.8" cy="391" r="2.6"/><text x="118.4" y="382.7" text-anchor="middle">Miandrivazo</text><circle cx="73.3" cy="400" r="2.6"/><text x="65.8" y="398.3" text-anchor="end">Belo</text><circle cx="85.6" cy="372" r="2.6"/><text x="85.6" y="363.7" text-anchor="middle">Bekopaka</text><circle cx="76.6" cy="418.5" r="2.6"/><text x="83.3" y="424.3" text-anchor="start">Kirindy</text><circle cx="61.5" cy="429" r="2.6"/><text x="59.8" y="443.2" text-anchor="middle">Morondava</text></svg>
+          <figcaption><ul class="key"><li class="k-c"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="case" d="M2 4H38"/><path class="m-c" d="M2 4H38"/></svg>Road</li><li class="k-b"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="m-b" d="M2 4H38"/></svg>Boat</li><li class="k-p"><svg viewBox="0 0 40 8" aria-hidden="true"><path class="m-p" d="M2 4H38"/></svg>Flight</li></ul></figcaption>
+        </figure>
+      </div>
+      <h3 class="days-title">Day by day</h3>
+      <ol class="road" data-v="cbccbcp">
+        <li class="stop">
+          <figure><img src="images/5-2-1080.webp" srcset="images/5-2-640.webp 640w, images/5-2-1080.webp 1080w, images/5-2-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1321" alt="Rickshaws in a colourful street of Antsirabe" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>1–2</p>
+          <div class="stop-text">
+            <h4>Antananarivo – Antsirabe</h4>
+            <p>Welcome and transfer to your hotel. The next day, road to Antsirabe, with visits along the way.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/5-3-1080.webp" srcset="images/5-3-640.webp 640w, images/5-3-1080.webp 1080w, images/5-3-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1350" alt="The Tsiribihina valley from above" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>3–5</p>
+          <div class="stop-text">
+            <h4>Antsirabe – Miandrivazo – Tsiribihina</h4>
+            <p>Drive to Miandrivazo, the starting point of the Tsiribihina river descent. Then two days to discover varied landscapes, meetings and encounters.</p>
+            <p class="night">Overnight at the hotel, then camping</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/5-4-1080.webp" srcset="images/5-4-640.webp 640w, images/5-4-1080.webp 1080w, images/5-4-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1200" alt="Baobabs on the bank of the river, against the light" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>6–7</p>
+          <div class="stop-text">
+            <h4>Belo sur Tsiribihina – Tsanganjoly</h4>
+            <p>End of the navigation, transfer to Tsanganjoly and a night walk on the site. Then a day to discover, meet people and relax.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/5-5-1080.webp" srcset="images/5-5-640.webp 640w, images/5-5-1080.webp 1080w, images/5-5-1317.webp 1317w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1317" height="861" alt="Hanging bridge over the Big Tsingy of Bemaraha" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>8–9</p>
+          <div class="stop-text">
+            <h4>Tsanganjoly – Bekopaka, Big Tsingy</h4>
+            <p>Cross the Tsiribihina river by ferry and take the track to the village of Bekopaka. Then trek to discover the famous Big Tsingy.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/5-6-1080.webp" srcset="images/5-6-640.webp 640w, images/5-6-1080.webp 1080w, images/5-6-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1013" alt="Cliffs of the Manambolo gorge" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Day</span>10</p>
+          <div class="stop-text">
+            <h4>Bekopaka, Manambolo &amp; Small Tsingy</h4>
+            <p>After breakfast, discover caves by pirogue on the Manambolo river, then trek to the Small Tsingy.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/5-7-1080.webp" srcset="images/5-7-640.webp 640w, images/5-7-1080.webp 1080w, images/5-7-1800.webp 1800w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1800" height="1013" alt="A fosa in the Kirindy forest" loading="lazy" decoding="async" style="object-position:65% 40%"></figure>
+          <p class="borne"><span>Days</span>11–12</p>
+          <div class="stop-text">
+            <h4>Bekopaka – Kirindy – Morondava</h4>
+            <p>Drive back towards Morondava and take a night walk in the Kirindy Reserve to watch the fosa, the biggest carnivore. The next day, a walk in the reserve, photos at the Avenue of the Baobabs, then on to Morondava.</p>
+            <p class="night">Overnight at the hotel</p>
+          </div>
+        </li>
+        <li class="stop">
+          <figure><img src="images/5-8-1080.webp" srcset="images/5-8-640.webp 640w, images/5-8-1080.webp 1080w, images/5-8-1424.webp 1424w" sizes="(min-width: 900px) 44vw, (min-width: 640px) 48vw, 84vw" width="1424" height="910" alt="Two visitors in straw hats looking over Antananarivo" loading="lazy" decoding="async"></figure>
+          <p class="borne"><span>Days</span>13–14</p>
+          <div class="stop-text">
+            <h4>Morondava – Antananarivo – Home</h4>
+            <p>Flight to Antananarivo, short city tour and sunset at a restaurant. Then the Digue handcraft market for souvenirs, and fly home.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="ask"><a class="btn" href="#plan" data-circuit="West">Plan the West circuit</a></p>
+    </section>
+
+    <section class="facts" aria-labelledby="facts-t">
+      <figure><img src="images/2-3-1080.webp" srcset="images/2-3-640.webp 640w, images/2-3-1080.webp 1080w, images/2-3-1800.webp 1800w" sizes="(min-width: 900px) 42vw, 100vw" width="1800" height="1286" alt="Close view of a green and red chameleon" loading="lazy" decoding="async" style="object-position:35% 60%"></figure>
+      <div class="facts-text">
+        <h2 id="facts-t">Found nowhere else</h2>
+        <p class="facts-lead">Madagascar is the 4th largest island in the world, and much of its wildlife exists only here.</p>
+        <dl class="endemic">
+          <div><dt>4,220 tree species</dt><dd><span class="meter" style="--p:96%"></span>96% endemic</dd></div>
+          <div><dt>95 chameleon species</dt><dd><span class="meter" style="--p:66.7%"></span>Two thirds of the world’s species</dd></div>
+          <div><dt>292 bird species</dt><dd><span class="meter" style="--p:37%"></span>108 of them endemic</dd></div>
+          <div><dt>7 baobab species</dt><dd><svg class="baobabs" viewBox="0 0 196 41" aria-hidden="true"><g transform="translate(0 0)"><path d="M9 40V22C9 17 4 15 1 11C5 12 7 13 9 14C8 10 6 7 7 3C9 6 10 9 11 12C12 9 12 5 14 1C15 5 14 9 14 12C16 10 17 7 20 5C20 9 17 13 16 15C18 14 21 12 25 12C21 16 17 18 17 22V40Z"/></g><g transform="translate(28 0)"><path d="M9 40V22C9 17 4 15 1 11C5 12 7 13 9 14C8 10 6 7 7 3C9 6 10 9 11 12C12 9 12 5 14 1C15 5 14 9 14 12C16 10 17 7 20 5C20 9 17 13 16 15C18 14 21 12 25 12C21 16 17 18 17 22V40Z"/></g><g transform="translate(56 0)"><path d="M9 40V22C9 17 4 15 1 11C5 12 7 13 9 14C8 10 6 7 7 3C9 6 10 9 11 12C12 9 12 5 14 1C15 5 14 9 14 12C16 10 17 7 20 5C20 9 17 13 16 15C18 14 21 12 25 12C21 16 17 18 17 22V40Z"/></g><g transform="translate(84 0)"><path d="M9 40V22C9 17 4 15 1 11C5 12 7 13 9 14C8 10 6 7 7 3C9 6 10 9 11 12C12 9 12 5 14 1C15 5 14 9 14 12C16 10 17 7 20 5C20 9 17 13 16 15C18 14 21 12 25 12C21 16 17 18 17 22V40Z"/></g><g transform="translate(112 0)"><path d="M9 40V22C9 17 4 15 1 11C5 12 7 13 9 14C8 10 6 7 7 3C9 6 10 9 11 12C12 9 12 5 14 1C15 5 14 9 14 12C16 10 17 7 20 5C20 9 17 13 16 15C18 14 21 12 25 12C21 16 17 18 17 22V40Z"/></g><g transform="translate(140 0)"><path d="M9 40V22C9 17 4 15 1 11C5 12 7 13 9 14C8 10 6 7 7 3C9 6 10 9 11 12C12 9 12 5 14 1C15 5 14 9 14 12C16 10 17 7 20 5C20 9 17 13 16 15C18 14 21 12 25 12C21 16 17 18 17 22V40Z"/></g><g transform="translate(168 0)" class="off"><path d="M9 40V22C9 17 4 15 1 11C5 12 7 13 9 14C8 10 6 7 7 3C9 6 10 9 11 12C12 9 12 5 14 1C15 5 14 9 14 12C16 10 17 7 20 5C20 9 17 13 16 15C18 14 21 12 25 12C21 16 17 18 17 22V40Z"/></g></svg>6 of them endemic</dd></div>
+        </dl>
+        <dl class="numbers">
+          <div><dt>Lemurs</dt><dd>108 species</dd></div>
+          <div><dt>Orchids</dt><dd>1,000 species</dd></div>
+          <div><dt>Forest</dt><dd>13,260,000 ha</dd></div>
+          <div><dt>Protected areas</dt><dd>43, covering 2,600,000 ha</dd></div>
+          <div><dt>Coastline</dt><dd>5,000 km</dd></div>
+          <div><dt>Area</dt><dd>587,041 km²</dd></div>
+          <div><dt>Population</dt><dd>27,000,000</dd></div>
+          <div><dt>Ethnic groups</dt><dd>18</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-t">
+      <div>
+        <h2 id="about-t">About Go Travel</h2>
+        <p>Go Travel was created in October 2008, has been operating since January 2009 and has held its travel agency and tour operator licence since May 2009. We are a travel agency, a destination management company, a car rental company and the Madagascar agent of Europ Assistance.</p>
+        <p>Our experienced Malagasy team knows the country and its customs. Our aim is to offer different ways of discovering Madagascar, with cultural awareness and biodiversity preservation, through responsible tourism.</p>
+      </div>
+      <figure><img src="images/5-8-1080.webp" srcset="images/5-8-640.webp 640w, images/5-8-1080.webp 1080w, images/5-8-1424.webp 1424w" sizes="(min-width: 900px) 50vw, 100vw" width="1424" height="910" alt="Two visitors in straw hats looking over Antananarivo" loading="lazy" decoding="async"></figure>
+    </section>
+
+    <section class="plan" id="plan" aria-labelledby="plan-t">
+      <div class="plan-text">
+        <h2 id="plan-t">Plan your trip</h2>
+        <p>Tell us which circuit you like and when you want to travel. The button opens your email app with the message already written.</p>
+        <dl>
+          <div><dt>Phone</dt><dd><a href="tel:+261202245655">+261 20 22 456 55</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:go.travel@blueline.mg">go.travel@blueline.mg</a></dd></div>
+          <div><dt>Office</dt><dd>Espace commercial Hi Pole, Antananarivo</dd></div>
+        </dl>
+      </div>
+      <form id="trip" action="mailto:go.travel@blueline.mg" method="post" enctype="text/plain">
+        <label class="wide">Circuit
+          <select name="Circuit">
+            <option>Not decided yet</option>
+            <option value="Betsileo">Betsileo, 10 days</option>
+            <option value="East">East, 13 days</option>
+            <option value="Makay">Makay, 14 days</option>
+            <option value="North">North, 12 days</option>
+            <option value="West">West, 14 days</option>
+          </select>
+        </label>
+        <label>Arrival date <input type="date" name="Arrival"></label>
+        <label>Travellers <input type="number" name="Travellers" min="1" max="60" value="2" inputmode="numeric" required></label>
+        <label class="wide">Your name <input type="text" name="Name" autocomplete="name" required></label>
+        <label class="wide">Anything we should know? (optional) <textarea name="Message" rows="4"></textarea></label>
+        <button class="btn wide" type="submit">Write the email</button>
+        <p class="wide form-note" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Go Travel, Antananarivo</p>
+    <p><a href="https://gotravelmadagascar.com">gotravelmadagascar.com</a></p>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+  <svg width="0" height="0" class="defs" id="vehicles" aria-hidden="true"><defs><g class="veh" hidden><g data-v="c"><rect x="-11" y="-19" width="22" height="38" rx="7"/><path class="gl" d="M-7-8Q0-12 7-8L6-3H-6ZM-6 9H6L7 13H-7Z"/></g><g data-v="b"><path d="M0-25C8-13 8 13 0 25C-8 13-8-13 0-25Z"/><path class="ln" d="M-5-8H16M-5 8H16M16-17V17"/></g><g data-v="p"><path d="M0-24C3-24 4-19 4-15V-7L23 5V10L4 4V14L10 19V23L0 20L-10 23V19L-4 14V4L-23 10V5L-4-7V-15C-4-19-3-24 0-24Z"/></g><g data-v="w"><circle r="16"/><circle class="ring" r="7.5"/></g></g></defs></svg>
 </body>
-
 </html>
